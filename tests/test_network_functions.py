@@ -1525,7 +1525,7 @@ class TestEdgeIdentification(CellectsUnitTest):
         edge_id.run_edge_identification()
 
         res = np.zeros(self.dims, dtype=np.uint8)
-        res[edge_id.edge_pix_coord[:, 0], edge_id.edge_pix_coord[:, 1]] = 1
+        res[edge_id.edges_coord[:, 0], edge_id.edges_coord[:, 1]] = 1
         set_coords_in_mask(res, edge_id.non_tip_vertices)
         set_coords_in_mask(res, edge_id.tips_coord)
         self.assertTrue(np.array_equal(res, edge_id.pad_skeleton))
@@ -1599,7 +1599,7 @@ class TestEdgeIdentification(CellectsUnitTest):
         self.assertEqual(edge_id.edges_to_vertices.shape[0], 4)
 
         res = np.zeros((self.dims[0] - 2, self.dims[1] - 2), dtype=np.uint8)
-        res[edge_id.edge_pix_coord[:, 0], edge_id.edge_pix_coord[:, 1]] = 1
+        res[edge_id.edges_coord[:, 0], edge_id.edges_coord[:, 1]] = 1
         res[edge_id.vertices_coord[:, 0], edge_id.vertices_coord[:, 1]] = 1
 
         expected = un_pad(self.valid_skeleton)
