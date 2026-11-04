@@ -944,7 +944,6 @@ class EdgeIdentification:
         self.pad_distances = pad_distances
         self.t = t
         self.remaining_vertices = None
-        self.vertices = None
         self.growing_vertices = None
         self.im_shape = pad_skeleton.shape
         self.padding_removed: bool = False
@@ -1198,7 +1197,6 @@ class EdgeIdentification:
             self.coord_to_vertex_map[coord] = idx
             self.vertex_to_coord_map[idx] = coord
 
-        self.vertices = None
         self.edge_to_vertices_map.clear()
         new_edge_lengths_by_id = {}
         new_edge_to_coord_map = {}
