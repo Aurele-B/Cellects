@@ -27,6 +27,7 @@ and distance transform analysis. Implements both Otsu thresholding and rolling w
 methods for image processing workflows.
 """
 import numpy as np
+from collections import defaultdict
 from cellects.image.morphological_operations import *
 from cellects.image.shape_descriptors import ShapeDescriptors
 from cellects.image.filters import sato_filter, frangi_filter, masked_vessel_filters
@@ -2320,7 +2321,47 @@ def window_on_edge(dims, edges, vertices, edge_id=None, vertex_id=None, padding:
             graph_im[vertex_coord[:, 0], vertex_coord[:, 1]] = vertex_coord[:, dim_nb]
     return graph_im[win_coord[0]:win_coord[1], win_coord[2]:win_coord[3]]
 
-def print_graph_disconnections(dims, edges, vertices):
+def print_unknown_and_unused_vertices(edges_to_vertices, vertices):
+    """Check whether each vertex label exists in both tables"""
+    if isinstance(edges_to_vertices, pd.DataFrame):
+        used_vertices = set(edges_to_vertices["vertex1"]) | set(edges_to_vertices["vertex2"])
+    else:
+        used_vertices = set(edges_to_vertices[:, 1]) | set(edges_to_vertices[:, 2])
+    if isinstance(vertices, pd.DataFrame):
+        known_vertices = set(vertices["vertex_id"])
+    else:
+        known_vertices = set(vertices[:, 2])
+    unknown = used_vertices - known_vertices
+    if unknown:
+        print(f"vertices table misses vertices: {list(unknown)[:10]}")
+    unused = known_vertices - used_vertices
+    if unused:
+        print(f"edges_to_vertices table misses vertices: {list(unused)[:10]}")
+
+def print_unknown_and_unused_edges(edges_to_vertices, edges):
+    """Check whether each edge label exists in both tables"""
+    if isinstance(edges_to_vertices, pd.DataFrame):
+        used_edge = set(edges_to_vertices['edge_id'])
+    else:
+        used_edge = set(edges_to_vertices[:, 0])
+    if isinstance(edges, pd.DataFrame):
+        known_edge = set(edges.iloc[:, 2])
+    else:
+        known_edge = set(edges[:, 2])
+    unknown = used_edge - known_edge
+    if unknown:
+        if isinstance(edges_to_vertices, pd.DataFrame):
+            null_len = set(edges_to_vertices.loc[edges_to_vertices['length'] == 0, 'edge_id'])
+        else:
+            null_len = set(edges_to_vertices[edges_to_vertices[:, 3] == 0, 0])
+        unknown -= null_len
+        if unknown:
+            print(f"edges table misses edges: {list(unknown)[:10]}")
+    unused = known_edge - used_edge
+    if unused:
+        print(f"edges_to_vertices table misses edges: {list(unused)[:10]}")
+
+def print_graph_disconnections(dims, edges, vertices, edges_to_vertices):
     """"Look for disconnections in a graph and print neighboring edge labels"""
     # edges, vertices = e_t, v_t
     if edges.shape[0] > 0:
@@ -2340,7 +2381,29 @@ def print_graph_disconnections(dims, edges, vertices):
             edges_labels = []
             for _i in range(2, nb):
                 edges_labels.append(edges_im[c_im == _i][0])
-            print(f'The graph is not connected, potential edges near disconnections are: {edges_labels}')
+            print(f'Using edges and vertices tables, the graph is not connected, potential edges near disconnections are: {edges_labels}')
+    if edges_to_vertices.shape[0] > 0:
+        if isinstance(edges_to_vertices, pd.DataFrame):
+            vertex1, vertex2 = edges_to_vertices["vertex1"], edges_to_vertices["vertex2"]
+        else:
+            vertex1, vertex2 = edges_to_vertices[:, 1], edges_to_vertices[:, 2]
+        adjacency = defaultdict(set)
+        for u, v in zip(vertex1, vertex2):
+            adjacency[u].add(v)
+            adjacency[v].add(u)
+        used_vertices = set(vertex1) | set(vertex2)
+        seen = set()
+        stack = [next(iter(used_vertices))]
+        while stack:
+            u = stack.pop()
+            if u in seen:
+                continue
+            seen.add(u)
+            stack.extend(adjacency[u] - seen)
+
+        if seen != used_vertices:
+            disconnected_vertices = used_vertices - seen
+            print(f'Using edges_to_vertices table, the graph is not connected, disconnected vertices are: {list(disconnected_vertices)[:10]}')
 
 
 def print_wrong_edge_to_vertex_connections(edges_to_vertices, coord_by_edge, coord_by_vertex):
@@ -2349,7 +2412,7 @@ def print_wrong_edge_to_vertex_connections(edges_to_vertices, coord_by_edge, coo
     # This functions tests whether the two endpoints of each edge are connected to the vertex(ices)
     if len(coord_by_edge) > 0:
         if isinstance(edges_to_vertices, pd.DataFrame):
-            edges_to_vertices = np.array(edges_to_vertices.iloc[:, :edges_to_vertices.shape[1] - 1])
+            edges_to_vertices = np.array(edges_to_vertices.iloc[:, :3])
         loop_bool = edges_to_vertices[:, 1] == edges_to_vertices[:, 2]
         for _i in range(edges_to_vertices.shape[0]):
             edge_i = edges_to_vertices[_i, :]
