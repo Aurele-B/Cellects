@@ -1238,6 +1238,7 @@ class EdgeIdentification:
             new_edge_pixels = set(zip(loop_coord[0][1:], loop_coord[1][1:]))
 
             self._update_edge_data(start, end, new_edge_length, new_edge_pixels)
+            self.edges_coord = dict_to_coord_table(self.edge_to_coord_map)
         elif len(self.tips_coord) == 2 and len(self.non_tip_vertices) == 0 and not self.edge_to_vertices_map:
             # Handle single edge case (two tips, no branches)
             tip_coords = sorted(self.tips_coord)
