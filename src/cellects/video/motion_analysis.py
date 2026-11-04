@@ -1380,7 +1380,7 @@ class MotionAnalysis:
         based on several parameters and variables. It involves checking video
         type, performing network detection over time, potentially detecting
         pseudopods, and smoothing segmentation. The results can be visualized or saved.
-Extract and analyze graphs from a binary representation of network dynamics, producing vertex
+        Extract and analyze graphs from a binary representation of network dynamics, producing vertex
         and edge tables that represent the graph structure over time.
 
         Args:
