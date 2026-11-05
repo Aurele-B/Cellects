@@ -1952,6 +1952,13 @@ class EdgeIdentification:
         if compute_BC:
             col_nb += 1
         self.edges_to_vertices = np.zeros((len(self.edge_to_vertices_map), col_nb), float)  # edge_id, vertex1, vertex2, length, average_width, int, BC
+        im_mean_int = greyscale.mean()
+        im_int_std = greyscale.std()
+        non_graph_mask = np.ones_like(greyscale, dtype=np.bool)
+        non_graph_mask[self.edges_coord[:, 0], self.edges_coord[:, 1]] = 0
+        lighter_background: bool = False
+        if non_graph_mask.any() and not non_graph_mask.all():
+            lighter_background = greyscale[non_graph_mask].mean() > greyscale[self.edges_coord[:, 0], self.edges_coord[:, 1]].mean()
 
         for idx, (edge_id, vertices) in enumerate(self.edge_to_vertices_map.items()):
             self.edges_to_vertices[idx, 0] = edge_id
@@ -1984,9 +1991,11 @@ class EdgeIdentification:
 
             v1_int = greyscale[v1_coord[0], v1_coord[1]]
             v2_int = greyscale[v2_coord[0], v2_coord[1]]
-            pix_ints = np.append(pix_ints, (v1_int, v2_int))
-            self.edges_to_vertices[idx, 5] = pix_ints.mean()
-
+            mean_int = np.append(pix_ints, (v1_int, v2_int)).mean()
+            if lighter_background:
+                self.edges_to_vertices[idx, 5] = im_mean_int - mean_int / im_int_std
+            else:
+                self.edges_to_vertices[idx, 5] = mean_int - im_mean_int / im_int_std
         if compute_BC:
             G = nx.Graph()
             G.add_edges_from(self.edge_to_vertices_map.values())
