@@ -147,6 +147,7 @@ class MotionAnalysis:
         self.logical_and = None
         self.logical_or = None
         self.target_coord = None
+        self.pseudopod_coord = None
         self.ind_h5_keys = []
         if os.path.isfile(f"ind_{self.one_descriptor_per_arena['arena']}.h5"):
             self.ind_h5_keys = get_h5_keys(f"ind_{self.one_descriptor_per_arena['arena']}.h5")
@@ -1438,7 +1439,7 @@ class MotionAnalysis:
                         cv2.waitKey(1)
                 if show_seg:
                     cv2.destroyAllWindows()
-            self.coord_network, pseudopod_coord = net_track.save_network()
+            self.coord_network, self.pseudopod_coord = net_track.save_network()
             del net_track
 
         if not self.vars['several_blob_per_arena'] and self.vars['save_graph']:
@@ -1459,6 +1460,7 @@ class MotionAnalysis:
                 cv2.destroyAllWindows()
             graph_track.save_graph()
             del graph_track
+            del self.pseudopod_coord
 
     def study_cytoscillations(self, show_seg: bool=False):
         """
