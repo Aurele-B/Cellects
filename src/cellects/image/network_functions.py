@@ -2422,23 +2422,22 @@ def print_wrong_edge_to_vertex_connections(edges_to_vertices, coord_by_edge, coo
                 del e2v['t']
             e2v = np.array(e2v.iloc[:, :4])
         loop_bool = e2v[:, 1] == e2v[:, 2]
-        for _i in range(e2v.shape[0]):
-            edge_i = e2v[_i, :]
+        for row_i in range(e2v.shape[0]):
+            edge_i = e2v[row_i, :]
             edge_id = edge_i[0]
             vertex1 = edge_i[1]
             vertex2 = edge_i[2]
             v1_coord = coord_by_vertex[vertex1]
             v2_coord = coord_by_vertex[vertex2]
             if len(v1_coord) == 3:
-                v1_coord = v1_coord[1:]
-                v2_coord = v2_coord[1:]
+                raise ValueError('coord_by_edge and coord_by_vertex should not include time dimension.')
             if edge_i[3] == 0:
-                # Check that the both vertices are connected together
+                # If edge length is null, check that its vertices are connected together
                 if not is_8_connected(v1_coord, v2_coord):
                     print(f'The vertices of edge {edge_id} of length 0 are not connected together')
             else:
                 edge_pix_i = coord_by_edge[edge_id]
-                if loop_bool[_i]:
+                if loop_bool[row_i]:
                     if not np.array_equal(v1_coord, v2_coord):
                         print(f'Edge {edge_id} is labelled as a loop but its vertices are different')
                     else:
