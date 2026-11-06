@@ -2338,14 +2338,17 @@ def print_unknown_and_unused_vertices(edges_to_vertices, vertices):
 
 def print_unknown_and_unused_edges(edges_to_vertices, edges):
     """Check whether each edge label exists in both tables"""
+    e_coord = edges.copy()
     if isinstance(edges_to_vertices, pd.DataFrame):
         used_edge = set(edges_to_vertices['edge_id'])
     else:
         used_edge = set(edges_to_vertices[:, 0])
-    if isinstance(edges, pd.DataFrame):
-        known_edge = set(edges.iloc[:, 2])
+    if isinstance(e_coord, pd.DataFrame):
+        if 't' in e_coord.columns:
+            del e_coord['t']
+        known_edge = set(e_coord.iloc[:, 2])
     else:
-        known_edge = set(edges[:, 2])
+        known_edge = set(e_coord[:, 2])
     unknown = used_edge - known_edge
     if unknown:
         if isinstance(edges_to_vertices, pd.DataFrame):
