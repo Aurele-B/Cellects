@@ -2364,21 +2364,26 @@ def print_unknown_and_unused_edges(edges_to_vertices, edges):
 
 def print_graph_disconnections(dims, edges, vertices, edges_to_vertices):
     """Look for disconnections in a graph and print neighboring edge labels"""
-    # edges, vertices = e_t, v_t
-    if edges.shape[0] > 0:
-        if isinstance(edges, pd.DataFrame):
-            edges = np.array(edges.iloc[:, :3])
-        if isinstance(vertices, pd.DataFrame):
-            vertices = np.array(vertices.iloc[:, :3])
+    v_coord = vertices.copy()
+    e_coord = edges.copy()
+    if e_coord.shape[0] > 0:
+        if isinstance(e_coord, pd.DataFrame):
+            if 't' in e_coord.columns:
+                del e_coord['t']
+            e_coord = np.array(e_coord.iloc[:, :3])
+        if isinstance(v_coord, pd.DataFrame):
+            if 't' in v_coord.columns:
+                del v_coord['t']
+            v_coord = np.array(v_coord.iloc[:, :3])
         graph_im = np.zeros(dims, dtype=np.uint8)
-        graph_im[edges[:, 0], edges[:, 1]] = 1
-        graph_im[vertices[:, 0], vertices[:, 1]] = 1
+        graph_im[e_coord[:, 0], e_coord[:, 1]] = 1
+        graph_im[v_coord[:, 0], v_coord[:, 1]] = 1
         nb, c_im = cv2.connectedComponents(graph_im)
         if nb == 0:
             print(f'Empty image')
         elif nb > 2:
             edges_im = np.zeros(dims, dtype=np.uint32)
-            edges_im[edges[:, 0], edges[:, 1]] = edges[:, 2]
+            edges_im[e_coord[:, 0], e_coord[:, 1]] = e_coord[:, 2]
             edges_labels = []
             for _i in range(2, nb):
                 edges_labels.append(edges_im[c_im == _i][0])
