@@ -2406,19 +2406,24 @@ def print_graph_disconnections(dims, edges, vertices, edges_to_vertices):
 
 def print_wrong_edge_to_vertex_connections(edges_to_vertices, coord_by_edge, coord_by_vertex):
     """Browse the graph and check whether edges really are connected to their assigned vertices"""
-    # edges_to_vertices = e_to_v_t.copy()
+    e2v = edges_to_vertices.copy()
     # This functions tests whether the two endpoints of each edge are connected to the vertex(ices)
     if len(coord_by_edge) > 0:
-        if isinstance(edges_to_vertices, pd.DataFrame):
-            edges_to_vertices = np.array(edges_to_vertices.iloc[:, :3])
-        loop_bool = edges_to_vertices[:, 1] == edges_to_vertices[:, 2]
-        for _i in range(edges_to_vertices.shape[0]):
-            edge_i = edges_to_vertices[_i, :]
+        if isinstance(e2v, pd.DataFrame):
+            if 't' in e2v.columns:
+                del e2v['t']
+            e2v = np.array(e2v.iloc[:, :4])
+        loop_bool = e2v[:, 1] == e2v[:, 2]
+        for _i in range(e2v.shape[0]):
+            edge_i = e2v[_i, :]
             edge_id = edge_i[0]
             vertex1 = edge_i[1]
             vertex2 = edge_i[2]
             v1_coord = coord_by_vertex[vertex1]
             v2_coord = coord_by_vertex[vertex2]
+            if len(v1_coord) == 3:
+                v1_coord = v1_coord[1:]
+                v2_coord = v2_coord[1:]
             if edge_i[3] == 0:
                 # Check that the both vertices are connected together
                 if not is_8_connected(v1_coord, v2_coord):
