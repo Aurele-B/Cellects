@@ -2319,7 +2319,7 @@ def window_on_edge(dims, edges, vertices, edge_id=None, vertex_id=None, padding:
             graph_im[vertex_coord[:, 0], vertex_coord[:, 1]] = vertex_coord[:, dim_nb]
     return graph_im[win_coord[0]:win_coord[1], win_coord[2]:win_coord[3]]
 
-def print_unknown_and_unused_vertices(edges_to_vertices, vertices):
+def print_unknown_and_unused_vertices(edges_to_vertices, vertices, info: str=''):
     """Check whether each vertex label exists in both tables"""
     if isinstance(edges_to_vertices, pd.DataFrame):
         used_vertices = set(edges_to_vertices["vertex1"]) | set(edges_to_vertices["vertex2"])
@@ -2331,12 +2331,12 @@ def print_unknown_and_unused_vertices(edges_to_vertices, vertices):
         known_vertices = set(vertices[:, 2])
     unknown = used_vertices - known_vertices
     if unknown:
-        print(f"vertices table misses vertices: {list(unknown)[:10]}")
+        print(f"{info}vertices table misses vertices: {list(unknown)[:10]}")
     unused = known_vertices - used_vertices
     if unused:
-        print(f"edges_to_vertices table misses vertices: {list(unused)[:10]}")
+        print(f"{info}edges_to_vertices table misses vertices: {list(unused)[:10]}")
 
-def print_unknown_and_unused_edges(edges_to_vertices, edges):
+def print_unknown_and_unused_edges(edges_to_vertices, edges, info: str=''):
     """Check whether each edge label exists in both tables"""
     e_coord = edges.copy()
     if isinstance(edges_to_vertices, pd.DataFrame):
@@ -2357,12 +2357,12 @@ def print_unknown_and_unused_edges(edges_to_vertices, edges):
             null_len = set(edges_to_vertices[edges_to_vertices[:, 3] == 0, 0])
         unknown -= null_len
         if unknown:
-            print(f"edges table misses edges: {list(unknown)[:10]}")
+            print(f"{info}edges table misses edges: {list(unknown)[:10]}")
     unused = known_edge - used_edge
     if unused:
-        print(f"edges_to_vertices table misses edges: {list(unused)[:10]}")
+        print(f"{info}edges_to_vertices table misses edges: {list(unused)[:10]}")
 
-def print_graph_disconnections(dims, edges, vertices, edges_to_vertices):
+def print_graph_disconnections(dims, edges, vertices, edges_to_vertices, info: str=''):
     """Look for disconnections in a graph and print neighboring edge labels"""
     v_coord = vertices.copy()
     e_coord = edges.copy()
@@ -2380,14 +2380,14 @@ def print_graph_disconnections(dims, edges, vertices, edges_to_vertices):
         graph_im[v_coord[:, 0], v_coord[:, 1]] = 1
         nb, c_im = cv2.connectedComponents(graph_im)
         if nb == 0:
-            print(f'Empty image')
+            print(f'{info}Empty image')
         elif nb > 2:
             edges_im = np.zeros(dims, dtype=np.uint32)
             edges_im[e_coord[:, 0], e_coord[:, 1]] = e_coord[:, 2]
             edges_labels = []
             for _i in range(2, nb):
                 edges_labels.append(edges_im[c_im == _i][0])
-            print(f'Using edges and vertices tables, the graph is not connected, potential edges near disconnections are: {edges_labels}')
+            print(f'{info}Using edges and vertices tables, the graph is not connected, potential edges near disconnections are: {edges_labels}')
     if edges_to_vertices.shape[0] > 0:
         if isinstance(edges_to_vertices, pd.DataFrame):
             vertex1, vertex2 = edges_to_vertices["vertex1"], edges_to_vertices["vertex2"]
@@ -2409,10 +2409,10 @@ def print_graph_disconnections(dims, edges, vertices, edges_to_vertices):
 
         if seen != used_vertices:
             disconnected_vertices = used_vertices - seen
-            print(f'Using edges_to_vertices table, the graph is not connected, disconnected vertices are: {list(disconnected_vertices)[:10]}')
+            print(f'{info}Using edges_to_vertices table, the graph is not connected, disconnected vertices are: {list(disconnected_vertices)[:10]}')
 
 
-def print_wrong_edge_to_vertex_connections(edges_to_vertices, coord_by_edge, coord_by_vertex):
+def print_wrong_edge_to_vertex_connections(edges_to_vertices, coord_by_edge, coord_by_vertex, info: str=''):
     """Browse the graph and check whether edges really are connected to their assigned vertices"""
     e2v = edges_to_vertices.copy()
     # This functions tests whether the two endpoints of each edge are connected to the vertex(ices)
@@ -2430,23 +2430,23 @@ def print_wrong_edge_to_vertex_connections(edges_to_vertices, coord_by_edge, coo
             v1_coord = coord_by_vertex[vertex1]
             v2_coord = coord_by_vertex[vertex2]
             if len(v1_coord) == 3:
-                raise ValueError('coord_by_edge and coord_by_vertex should not include time dimension.')
+                raise ValueError(f'{info}coord_by_edge and coord_by_vertex should not include time dimension.')
             if edge_i[3] == 0:
                 # If edge length is null, check that its vertices are connected together
                 if not is_8_connected(v1_coord, v2_coord):
-                    print(f'The vertices of edge {edge_id} of length 0 are not connected together')
+                    print(f'{info}The vertices of edge {edge_id} of length 0 are not connected together')
             else:
                 edge_pix_i = coord_by_edge[edge_id]
                 if loop_bool[row_i]:
                     if not np.array_equal(v1_coord, v2_coord):
-                        print(f'Edge {edge_id} is labelled as a loop but its vertices are different')
+                        print(f'{info}Edge {edge_id} is labelled as a loop but its vertices are different')
                     else:
                         if not is_8_connected(v1_coord, edge_pix_i):
-                            print(f'Loop edge {edge_id} is not connected to vertex {vertex1}')
+                            print(f'{info}Loop edge {edge_id} is not connected to vertex {vertex1}')
 
                 if not is_8_connected(v1_coord, edge_pix_i):
-                    print(f'Edge {edge_id} is not connected to vertex {vertex1}')
+                    print(f'{info}Edge {edge_id} is not connected to vertex {vertex1}')
 
                 if not is_8_connected(v2_coord, edge_pix_i):
-                    print(f'Edge {edge_id} is not connected to vertex {vertex2}')
+                    print(f'{info}Edge {edge_id} is not connected to vertex {vertex2}')
 
