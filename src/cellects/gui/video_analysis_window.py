@@ -80,6 +80,8 @@ class VideoAnalysisWindow(MainTabsType):
         self.image_tab.clicked.connect(self.image_tab_is_clicked)
         self.thread_dict['VideoReader'] = VideoReaderThread(self.po, self.parent())
         self.thread_dict['VideoTracking'] = VideoTrackingThread(self.po, self.parent())
+        self.connect_error_signals()
+
         curr_row_main_layout = 0
         self.Vlayout.addItem(QtWidgets.QSpacerItem(1, 1, QtWidgets.QSizePolicy.Maximum, QtWidgets.QSizePolicy.MinimumExpanding))#, curr_row_main_layout, 0, 1, ncol)
         curr_row_main_layout += 1
@@ -634,6 +636,7 @@ class VideoAnalysisWindow(MainTabsType):
         self.previous_arena = self.po.all['arena']
         if save_loaded_video:
             self.thread_dict['WriteVideo'] = WriteVideoThread(self.po, self.parent())
+            self.thread_dict['WriteVideo'].error_message.connect(self.display_error_message)
             self.thread_dict['WriteVideo'].start()
         if self.po.load_quick_full == 0:
             self.message.setText("Loading done, you can watch the video")

@@ -16,8 +16,6 @@ Notes
 Uses QThread for background operations to maintain UI responsiveness.
 """
 import logging
-import time
-import numpy as np
 from PySide6 import QtWidgets, QtGui, QtCore
 from cellects.core.program_organizer import ProgramOrganizer
 from cellects.core.cellects_threads import SaveAllVarsThread
@@ -68,8 +66,6 @@ class CellectsMainWidget(QtWidgets.QStackedWidget):
 
         self.setWindowTitle('Cellects')
         self.thread_dict = {}
-        # self.thread_dict['PrecompileNJIT'] = PrecompileNJITThread()
-        # self.thread_dict['PrecompileNJIT'].start()
         self.pre_processing_done: bool = False
         self.last_is_first: bool = True
         self.last_tab: str = "data_specifications"
@@ -81,6 +77,27 @@ class CellectsMainWidget(QtWidgets.QStackedWidget):
         self.po = ProgramOrganizer()
         self.po.load_variable_dict()
         self.apply_window_limits()
+
+    def display_error_message(self, message: str, traceback_text: str):
+        """
+        Creates a popup to display errors coming from threads.
+
+        Parameters
+        ----------
+        message : str
+            The error type.
+
+        traceback_text : str
+            The error text to be displayed in the popup.
+        """
+        QtWidgets.QMessageBox.critical(self, message, traceback_text)
+
+    def connect_error_signals(self):
+        """
+        Automatically connect all threads, stored in thread_dict, to the method allowing to display errors in the GUI.
+        """
+        for thread_name, thread in self.thread_dict.items():
+            thread.error_message.connect(self.display_error_message)
 
     def instantiate_cellects(self):
         """
@@ -105,6 +122,7 @@ class CellectsMainWidget(QtWidgets.QStackedWidget):
         self.instantiate_widgets()
 
         self.thread_dict['SaveAllVars'] = SaveAllVarsThread(self.po, self)
+        self.connect_error_signals()
         self.change_widget(0)
         self.center()
 

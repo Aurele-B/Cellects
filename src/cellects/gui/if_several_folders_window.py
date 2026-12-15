@@ -70,6 +70,7 @@ class IfSeveralFoldersWindow(WindowType):
         """
         logging.info("Initialize IfSeveralFoldersWindow")
         self.thread_dict["LoadFirstFolderIfSeveral"] = LoadFirstFolderIfSeveralThread(self.po, self.parent())
+        self.connect_error_signals()
         self.next_clicked_once:bool = False
         self.layout = QtWidgets.QVBoxLayout()
 

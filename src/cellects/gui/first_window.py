@@ -80,6 +80,7 @@ class FirstWindow(MainTabsType):
         self.thread_dict["LoadDataToRunCellectsQuickly"] = LoadDataToRunCellectsQuicklyThread(self.po, self.parent())
         self.thread_dict["GetFirstIm"] = GetFirstImThread(self.po, self.parent())
         self.thread_dict["GetExifDataThread"] = GetExifDataThread(self.po, self.parent())
+        self.connect_error_signals()
         self.instantiate: bool = True
         self.title_label = FixedText('Cellects', police=60, night_mode=self.po.all['night_mode'])
         self.title_label.setAlignment(QtCore.Qt.AlignHCenter)
