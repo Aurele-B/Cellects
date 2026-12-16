@@ -187,6 +187,7 @@ def draw_graph(img: NDArray[np.uint8], vertices_coord, edges_coord=None, edges_t
             del v_coord["t"]
         v_coord = np.array(v_coord)
 
+    e_coord = None
     if edges_coord is not None:
         e_coord = edges_coord.copy()
         if isinstance(e_coord, pd.DataFrame):
@@ -224,10 +225,10 @@ def draw_graph(img: NDArray[np.uint8], vertices_coord, edges_coord=None, edges_t
             # ii) Draw the shortest path of every edge on the graph
             for edge_id in edge_names:
                 edge = e2v[e2v[:, 0] == edge_id, :]
-                v1 = v_coord[v_coord[:, 2] == int(edge[:, 1]), :]
-                v2 = v_coord[v_coord[:, 2] == int(edge[:, 2]), :]
-                v1_coord = v1[:, 0], v1[:, 1]
-                v2_coord = v2[:, 0], v2[:, 1]
+                v1 = v_coord[v_coord[:, 2] == int(edge[0, 1]), :]
+                v2 = v_coord[v_coord[:, 2] == int(edge[0, 2]), :]
+                v1_coord = v1[0, 0], v1[0, 1]
+                v2_coord = v2[0, 0], v2[0, 1]
                 shortest_path = get_line_points(v1_coord, v2_coord)
                 if np.isnan(edge[:, weight]) or max_weight - min_weight == 0:
                     graph[shortest_path[:, 0], shortest_path[:, 1], :] = crimson_rgb
