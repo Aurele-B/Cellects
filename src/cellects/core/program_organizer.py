@@ -243,8 +243,8 @@ class ProgramOrganizer:
                 if self.bio_mask_coord is None:
                     remove_h5_key(CONFIG_DIR / 'masks.h5', 'initial_bio_mask')
         else:
-            self.all.pop('initial_bio_mask', None)
-            self.all.pop('initial_back_mask', None)
+            self.all['initial_bio_mask'] = None
+            self.all['initial_back_mask'] = None
             if os.path.isfile(CONFIG_DIR / 'masks.h5'):
                 os.remove(CONFIG_DIR / 'masks.h5')
 
