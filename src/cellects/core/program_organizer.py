@@ -469,7 +469,7 @@ class ProgramOrganizer:
                                 logging.info("Crop last image")
                                 self.last_image.automatically_crop(self.first_image.crop_coord)
                             shapes_coord = read_h5('cellects_data.h5','validated_shapes')
-                            if shapes_coord is not None and shapes_coord[0].max() < self.first_image.image.shape[0] and shapes_coord[1].max() < self.first_image.image.shape[1]:
+                            if shapes_coord is not None and shapes_coord.any() and shapes_coord[0].max() < self.first_image.image.shape[0] and shapes_coord[1].max() < self.first_image.image.shape[1]:
                                 self.first_image.validated_shapes = np.zeros(self.first_image.image.shape[:2], np.uint8)
                                 self.first_image.validated_shapes[shapes_coord[0], shapes_coord[1]] = 1
                                 self.first_image.im_combinations = []
