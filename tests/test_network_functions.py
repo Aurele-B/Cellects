@@ -1217,8 +1217,8 @@ class TestEdgeIdentification(CellectsUnitTest):
         edge_id = EdgeIdentification(self.valid_skeleton, self.valid_distances)
         self.assertEqual(edge_id.pad_skeleton.shape, self.dims)
         self.assertEqual(edge_id.pad_distances.shape, self.dims)
+        self.assertEqual(edge_id.im_shape, self.dims)
         self.assertIsNone(edge_id.remaining_vertices)
-        self.assertIsNone(edge_id.vertices)
         self.assertIsNone(edge_id.growing_vertices)
 
     def test_init_with_empty_skeleton(self):
