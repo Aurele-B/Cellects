@@ -31,6 +31,7 @@ import cv2
 from numba.typed import Dict as TDict
 import numpy as np
 from math import prod
+import traceback
 from PySide6 import QtCore
 from cellects.core.program_organizer import ProgramOrganizer
 from cellects.image.morphological_operations import cross_33, create_mask, draw_img_with_mask, get_contours, keep_one_connected_component, cc, CompareNeighborsWithValue, box_counting_dimension, prepare_box_counting
@@ -45,7 +46,30 @@ from cellects.video.network_tracking import NetworkTracking
 from cellects.video.oscillations_tracking import OscillationsTracking
 from psutil import virtual_memory
 
-class LoadDataToRunCellectsQuicklyThread(QtCore.QThread):
+
+class BaseThread(QtCore.QThread):
+    """
+    Wrapper of QtCore.QThread, allowing to run computational-demanding tasks on threads different from the GUI.
+    This wrapper allows all python errors to be transmitted to the GUI through message_from_thread.
+
+    Signals
+    -------
+    error_message : Signal(str)
+
+    Notes
+    -----
+    This class uses `QThread` to manage the process asynchronously.
+    """
+    error_message = QtCore.Signal(str, str)
+
+    def run(self):
+        try:
+            self.work()
+        except Exception as exc:
+            self.error_message.emit(str(exc), traceback.format_exc())
+
+
+class LoadDataToRunCellectsQuicklyThread(BaseThread):
     """
     Load data to run Cellects quickly in a separate thread.
 
@@ -54,7 +78,7 @@ class LoadDataToRunCellectsQuicklyThread(QtCore.QThread):
 
     Signals
     -------
-    message_when_thread_finished : Signal(str)
+    message_when_thread : Signal(str)
         Emitted when the thread finishes execution, indicating whether data loading was successful.
 
     Notes
@@ -78,7 +102,7 @@ class LoadDataToRunCellectsQuicklyThread(QtCore.QThread):
         self.setParent(parent)
         self.po: ProgramOrganizer = po
 
-    def run(self):
+    def work(self):
         """
         Execute the data loading and preparation process for running cellects without setting all parameters in the GUI.
 
@@ -93,7 +117,7 @@ class LoadDataToRunCellectsQuicklyThread(QtCore.QThread):
             self.message_from_thread.emit("")
 
 
-class LookForDataThreadInFirstW(QtCore.QThread):
+class LookForDataThreadInFirstW(BaseThread):
     """
     Find and process data in a separate thread.
 
@@ -117,14 +141,14 @@ class LookForDataThreadInFirstW(QtCore.QThread):
         self.setParent(parent)
         self.po: ProgramOrganizer = po
 
-    def run(self):
+    def work(self):
         """
         Run the data lookup process.
         """
         self.po.look_for_data()
 
 
-class LoadFirstFolderIfSeveralThread(QtCore.QThread):
+class LoadFirstFolderIfSeveralThread(BaseThread):
     """
     Thread for loading data from the first folder if there are several folders.
 
@@ -153,7 +177,7 @@ class LoadFirstFolderIfSeveralThread(QtCore.QThread):
         self.setParent(parent)
         self.po: ProgramOrganizer = po
 
-    def run(self):
+    def work(self):
         """
         Run the data lookup process.
         """
@@ -163,7 +187,7 @@ class LoadFirstFolderIfSeveralThread(QtCore.QThread):
         self.message_when_thread_finished.emit(self.po.first_exp_ready_to_run)
 
 
-class GetFirstImThread(QtCore.QThread):
+class GetFirstImThread(BaseThread):
     """
     Thread for getting the first image.
 
@@ -192,7 +216,7 @@ class GetFirstImThread(QtCore.QThread):
         self.setParent(parent)
         self.po: ProgramOrganizer = po
 
-    def run(self):
+    def work(self):
         """
         Run the first image reading task in the parent process and emit a signal when it finishes.
         """
@@ -200,7 +224,7 @@ class GetFirstImThread(QtCore.QThread):
         self.message_when_thread_finished.emit(self.po.first_im)
 
 
-class GetLastImThread(QtCore.QThread):
+class GetLastImThread(BaseThread):
     """
     Thread for getting the last image.
 
@@ -223,14 +247,14 @@ class GetLastImThread(QtCore.QThread):
         self.setParent(parent)
         self.po: ProgramOrganizer = po
 
-    def run(self):
+    def work(self):
         """
         Run the last image reading task in the parent process.
         """
         self.po.get_last_image()
 
 
-class UpdateImageThread(QtCore.QThread):
+class UpdateImageThread(BaseThread):
     """
     Thread for updating GUI image.
 
@@ -266,7 +290,7 @@ class UpdateImageThread(QtCore.QThread):
         self.setParent(parent)
         self.po: ProgramOrganizer = po
 
-    def run(self):
+    def work(self):
         """
         Execute the image display process, including user input handling and mask application.
 
@@ -423,7 +447,7 @@ class UpdateImageThread(QtCore.QThread):
         self.message_when_thread_finished.emit(True)
 
 
-class FirstImageAnalysisThread(QtCore.QThread):
+class FirstImageAnalysisThread(BaseThread):
     """
     Thread for analyzing the first image of a given folder.
 
@@ -456,7 +480,7 @@ class FirstImageAnalysisThread(QtCore.QThread):
         self.setParent(parent)
         self.po: ProgramOrganizer = po
 
-    def run(self):
+    def work(self):
         """
         Perform image analysis and segmentation based on the current state of the application.
 
@@ -495,7 +519,7 @@ class FirstImageAnalysisThread(QtCore.QThread):
         self.message_when_thread_finished.emit(True)
 
 
-class LastImageAnalysisThread(QtCore.QThread):
+class LastImageAnalysisThread(BaseThread):
     """
     Thread for analyzing the last image of a given folder.
 
@@ -528,7 +552,7 @@ class LastImageAnalysisThread(QtCore.QThread):
         self.setParent(parent)
         self.po: ProgramOrganizer = po
 
-    def run(self):
+    def work(self):
         """
         Summary:
         Run the image processing and analysis pipeline based on current settings.
@@ -558,7 +582,7 @@ class LastImageAnalysisThread(QtCore.QThread):
         self.message_when_thread_finished.emit(True)
 
 
-class CropScaleSubtractDelineateThread(QtCore.QThread):
+class CropScaleSubtractDelineateThread(BaseThread):
     """
     Thread for detecting crop and arena coordinates.
 
@@ -592,7 +616,7 @@ class CropScaleSubtractDelineateThread(QtCore.QThread):
         self.po: ProgramOrganizer = po
         self.status = {"continue": True, "message": ""}
 
-    def run(self):
+    def work(self):
         """
         Start cropping if required, perform initial processing,
         and handle subsequent operations based on configuration.
@@ -647,7 +671,7 @@ class CropScaleSubtractDelineateThread(QtCore.QThread):
         self.message_when_thread_finished.emit(self.status)
 
 
-class SaveManualDrawingsThread(QtCore.QThread):
+class SaveManualDrawingsThread(BaseThread):
     """
     Thread for saving user's defined arena delineation or specimen target through the GUI.
 
@@ -676,7 +700,7 @@ class SaveManualDrawingsThread(QtCore.QThread):
         self.setParent(parent)
         self.po: ProgramOrganizer = po
 
-    def run(self):
+    def work(self):
         """
         Do save the coordinates.
         """
@@ -728,7 +752,7 @@ class SaveManualDrawingsThread(QtCore.QThread):
             self.po.vars['analyzed_individuals'] = list(range(1, self.po.sample_number + 1))
 
 
-class GetExifDataThread(QtCore.QThread):
+class GetExifDataThread(BaseThread):
     """
     Thread for loading exif data from images.
 
@@ -752,14 +776,14 @@ class GetExifDataThread(QtCore.QThread):
         self.setParent(parent)
         self.po: ProgramOrganizer = po
 
-    def run(self):
+    def work(self):
         """
         Do extract exif data.
         """
         self.po.save_exif()
 
 
-class CompleteImageAnalysisThread(QtCore.QThread):
+class CompleteImageAnalysisThread(BaseThread):
     """
     Thread for completing the last image analysis.
 
@@ -789,7 +813,7 @@ class CompleteImageAnalysisThread(QtCore.QThread):
         self.setParent(parent)
         self.po: ProgramOrganizer = po
 
-    def run(self):
+    def work(self):
         self.po.get_background_to_subtract()
         self.po.save_origins_and_backgrounds_lists()
         self.po.save_data_to_run_cellects_quickly()
@@ -804,7 +828,7 @@ class CompleteImageAnalysisThread(QtCore.QThread):
             self.message_when_thread_finished.emit(True)
 
 
-class PrepareVideoAnalysisThread(QtCore.QThread):
+class PrepareVideoAnalysisThread(BaseThread):
     """
     Thread for preparing video analysis.
 
@@ -828,7 +852,7 @@ class PrepareVideoAnalysisThread(QtCore.QThread):
         self.setParent(parent)
         self.po: ProgramOrganizer = po
 
-    def run(self):
+    def work(self):
         """
         Run the image processing pipeline for the last image of the current folder.
 
@@ -846,7 +870,7 @@ class PrepareVideoAnalysisThread(QtCore.QThread):
         self.po.save_data_to_run_cellects_quickly()
 
 
-class SaveAllVarsThread(QtCore.QThread):
+class SaveAllVarsThread(BaseThread):
     """
     Thread for saving the GUI parameters and updating current folder.
 
@@ -870,7 +894,7 @@ class SaveAllVarsThread(QtCore.QThread):
         self.setParent(parent)
         self.po: ProgramOrganizer = po
 
-    def run(self):
+    def work(self):
         """
         Execute a sequence of operations to save data and update the current folder.
 
@@ -901,7 +925,7 @@ class SaveAllVarsThread(QtCore.QThread):
             self.po.update_folder_id(self.po.all['first_folder_sample_number'])
 
 
-class VideoTrackingThread(QtCore.QThread):
+class VideoTrackingThread(BaseThread):
     """
     Thread for processing the complete motion analysis.
 
@@ -943,7 +967,7 @@ class VideoTrackingThread(QtCore.QThread):
         self.videos_in_ram = None
         self.setStackSize(8 * 1024 * 1024)
 
-    def run(self):
+    def work(self):
         self.status = {"continue": True, "folder": reduce_path_len(self.po.all['global_pathway'], 6, 10), "message": ""}
         if self.po.video_task == 'all':
             self.run_all()
@@ -2011,7 +2035,7 @@ class VideoTrackingThread(QtCore.QThread):
             if self.po.vars['save_coord_network']:
                 del self.po.motion.coord_network
 
-class VideoReaderThread(QtCore.QThread):
+class VideoReaderThread(BaseThread):
     """
     Thread for reading a video in the GUI.
 
@@ -2041,7 +2065,7 @@ class VideoReaderThread(QtCore.QThread):
         self.setParent(parent)
         self.po: ProgramOrganizer = po
 
-    def run(self):
+    def work(self):
         """
         Summary
         -------
@@ -2095,7 +2119,7 @@ class VideoReaderThread(QtCore.QThread):
         self.message_from_thread.emit({"current_image": current_image, "message": ""})#, "time": timings[t]
 
 
-class WriteVideoThread(QtCore.QThread):
+class WriteVideoThread(BaseThread):
     """
     Thread for writing one video per arena in the current folder.
 
@@ -2118,7 +2142,7 @@ class WriteVideoThread(QtCore.QThread):
         self.setParent(parent)
         self.po: ProgramOrganizer = po
 
-    def run(self):
+    def work(self):
         """
         Run the visualization or converted video for a specific arena and save it as an .h5 file.
 

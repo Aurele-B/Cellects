@@ -466,6 +466,7 @@ class ImageAnalysisWindow(MainTabsType):
         self.thread_dict['SaveManualDrawings'] = SaveManualDrawingsThread(self.po, self.parent())
         self.thread_dict['CompleteImageAnalysisThread'] = CompleteImageAnalysisThread(self.po, self.parent())
         self.thread_dict['PrepareVideoAnalysis'] = PrepareVideoAnalysisThread(self.po, self.parent())
+        self.connect_error_signals()
 
     def previous_is_clicked(self):
         """

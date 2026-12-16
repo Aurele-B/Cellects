@@ -2,11 +2,11 @@
 """
 This script contains functions to display images.
 """
-import cv2
 import numpy as np
+import pandas as pd
 from numpy.typing import NDArray
 from matplotlib import pyplot as plt
-from cellects.image.morphological_operations import get_line_points, cross_33
+from cellects.image.morphological_operations import get_line_points, cross_33, dilate_coord
 from cellects.display.param import blue_rgb, crimson_rgb, lightgreen_rgb, yellow_rgb
 
 
@@ -161,7 +161,7 @@ def display_network_methods(network_detection: object, save_path: str=None):
     else:
         plt.show()
 
-def rgb_gradient(value:int, min_val: int=0, max_val: int=None):
+def rgb_gradient(value:int | float, min_val: int=0, max_val: int=None):
     # Normalize the value to a range between 0 and 1
     if max_val is None:
         max_val = 3
@@ -180,7 +180,26 @@ def rgb_gradient(value:int, min_val: int=0, max_val: int=None):
 
     return int(red), int(green), int(blue)
 
-def draw_graph(img: NDArray[np.uint8], vertices_coord, edges_coord=None, edges_to_vertices=None, cell_contours=None, use_int_or_width: str = 'intensity'):
+def draw_graph(img: NDArray[np.uint8], vertices_coord, edges_coord=None, edges_to_vertices=None, cell_contours=None, weight: int = 5):
+    v_coord = vertices_coord.copy()
+    if isinstance(v_coord, pd.DataFrame):
+        if 't' in v_coord.columns:
+            del v_coord["t"]
+        v_coord = np.array(v_coord)
+
+    if edges_coord is not None:
+        e_coord = edges_coord.copy()
+        if isinstance(e_coord, pd.DataFrame):
+            if 't' in e_coord.columns:
+                del e_coord["t"]
+            e_coord = np.array(e_coord)
+    if edges_to_vertices is not None:
+        e2v = edges_to_vertices.copy()
+        if isinstance(e2v, pd.DataFrame):
+            if 't' in e2v.columns:
+                del e2v["t"]
+            e2v = np.array(e2v)
+
     if cell_contours is not None:
         # i) Draw the cell contour on the graph:
         graph = np.full((img.shape[0], img.shape[1], 3), 255, dtype=np.uint8)
@@ -188,56 +207,58 @@ def draw_graph(img: NDArray[np.uint8], vertices_coord, edges_coord=None, edges_t
     else:
         graph = img.copy()
 
-    if edges_to_vertices is not None:
-        edge_names = np.unique(edges_to_vertices['edge_id'])
-        min_width, max_width = edges_to_vertices[use_int_or_width].min(), edges_to_vertices[use_int_or_width].max()
+    if e2v is not None:
+        edge_names = np.unique(e2v[:, 0])
+        min_weight, max_weight = e2v[:, weight].min(), e2v[:, weight].max()
 
-        if edges_coord is not None:
+        if e_coord is not None:
             for edge_id in edge_names:
-                edge_i_coord = edges_coord.loc[edges_coord['edge_id'] == edge_id, :]
-                edge = edges_to_vertices.loc[edges_to_vertices['edge_id'] == edge_id, :]
-                if np.isnan(edge[use_int_or_width].values[0]) or max_width - min_width == 0:
-                    graph[edge_i_coord['y'], edge_i_coord['x'], :] = crimson_rgb
+                edge_i_coord = e_coord[e_coord[:, 2] == edge_id, :]
+                edge = e2v[e2v[:, 0] == edge_id, :]
+                if np.isnan(edge[:, weight]) or max_weight - min_weight == 0:
+                    graph[edge_i_coord[:, 0], edge_i_coord[:, 1], :] = crimson_rgb
                 else:
-                    graph[edge_i_coord['y'], edge_i_coord['x'], :] = rgb_gradient(edge[use_int_or_width].values[0], min_width, max_width)[::-1]
+                    graph[edge_i_coord[:, 0], edge_i_coord[:, 1], :] = rgb_gradient(edge[:, weight][0], min_weight, max_weight)[::-1]
 
         else:
             # ii) Draw the shortest path of every edge on the graph
             for edge_id in edge_names:
-                edge = edges_to_vertices.loc[edges_to_vertices['edge_id'] == edge_id, :]
-                v1 = vertices_coord.loc[vertices_coord['vertex_id'] == int(edge['vertex1'].values[0]), :]
-                v2 = vertices_coord.loc[vertices_coord['vertex_id'] == int(edge['vertex2'].values[0]), :]
-                v1_coord = v1['y'].values[0], v1['x'].values[0]
-                v2_coord = v2['y'].values[0], v2['x'].values[0]
+                edge = e2v[e2v[:, 0] == edge_id, :]
+                v1 = v_coord[v_coord[:, 2] == int(edge[:, 1]), :]
+                v2 = v_coord[v_coord[:, 2] == int(edge[:, 2]), :]
+                v1_coord = v1[:, 0], v1[:, 1]
+                v2_coord = v2[:, 0], v2[:, 1]
                 shortest_path = get_line_points(v1_coord, v2_coord)
-                if np.isnan(edge[use_int_or_width].values[0]) or max_width - min_width == 0:
+                if np.isnan(edge[:, weight]) or max_weight - min_weight == 0:
                     graph[shortest_path[:, 0], shortest_path[:, 1], :] = crimson_rgb
                 else:
-                    graph[shortest_path[:, 0], shortest_path[:, 1], :] = rgb_gradient(edge[use_int_or_width].values[0],
-                                                                                      min_width)[::-1]
+                    graph[shortest_path[:, 0], shortest_path[:, 1], :] = rgb_gradient(edge[:, weight][0], min_weight)[::-1]
 
     # Draw a green cross on branching vertices
-    vertex_img = np.zeros((img.shape[0], img.shape[1]), dtype=np.uint8)
-    branching_vertices = vertices_coord.loc[vertices_coord['is_tip'] == 0, :]
-    vertex_img[branching_vertices['y'], branching_vertices['x']] = 1
-    dil_v_coord = np.nonzero(cv2.dilate(vertex_img, cross_33))
-    graph[dil_v_coord[0], dil_v_coord[1], :] = lightgreen_rgb  # 255, 165, 0
+    branching_vertices = v_coord[:, 3] == 0
+    if branching_vertices.any():
+        dil_coord = dilate_coord(v_coord[branching_vertices, :2], connectivity=4, max_y=img.shape[0], max_x=img.shape[1])
+        graph[dil_coord[:, 0], dil_coord[:, 1], :] = lightgreen_rgb  # 255, 165, 0
 
     # Draw a red cross on food vertices
-    origin_img = np.zeros((img.shape[0], img.shape[1]), dtype=np.uint8)
-    origin_vertices = vertices_coord.loc[vertices_coord['origin'] == 1, :]
-    origin_img[origin_vertices['y'], origin_vertices['x']] = 1
-    dil_o_coord = np.nonzero(cv2.dilate(origin_img, cross_33))
-    graph[dil_o_coord[0], dil_o_coord[1], :] = yellow_rgb
+    origin_vertices = v_coord[:, 4] == 1
+    if origin_vertices.any():
+        dil_coord = dilate_coord(v_coord[origin_vertices, :2], connectivity=4, max_y=img.shape[0], max_x=img.shape[1])
+        graph[dil_coord[:, 0], dil_coord[:, 1], :] = yellow_rgb
+
+    # Draw a white cross on pseudopod vertices
+    pseudopod_vertices = v_coord[:, 4] == 2
+    if pseudopod_vertices.any():
+        dil_coord = dilate_coord(v_coord[pseudopod_vertices, :2], connectivity=4, max_y=img.shape[0], max_x=img.shape[1])
+        graph[dil_coord[:, 0], dil_coord[:, 1], :] = 255
 
     # Draw a blue cross on tips
-    tips_img = np.zeros((img.shape[0], img.shape[1]), dtype=np.uint8)
-    tips = vertices_coord.loc[vertices_coord['is_tip'] == 1, :]
-    tips_img[tips['y'], tips['x']] = 1
-    dil_tips_coord = np.nonzero(cv2.dilate(tips_img, cross_33))
-    graph[dil_tips_coord[0], dil_tips_coord[1], :] = blue_rgb
+    tips = v_coord[:, 3] == 1
+    if tips.any():
+        dil_coord = dilate_coord(v_coord[tips, :2], connectivity=4, max_y=img.shape[0], max_x=img.shape[1])
+        graph[dil_coord[:, 0], dil_coord[:, 1], :] = blue_rgb
 
     # Draw a black dot on all vertices
-    graph[vertices_coord['y'], vertices_coord['x'], :] = 20, 20, 20
+    graph[v_coord[:, 0], v_coord[:, 1], :] = 20, 20, 20
 
     return graph

@@ -73,6 +73,29 @@ class WindowType(QtWidgets.QWidget):
         self.night_mode = night_mode
         self.night_mode_switch(night_mode)
 
+    def display_error_message(self, message: str, traceback_text: str):
+        """
+        Creates a popup to display errors coming from threads.
+
+        Parameters
+        ----------
+        message : str
+            The error type.
+
+        traceback_text : str
+            The error text to be displayed in the popup.
+        """
+        if hasattr(self, 'message'):
+            self.message.setText(f'ERROR')
+        QtWidgets.QMessageBox.critical(self, message, traceback_text)
+
+    def connect_error_signals(self):
+        """
+        Automatically connect all threads, stored in thread_dict, to the method allowing to display errors in the GUI.
+        """
+        for thread_name, thread in self.thread_dict.items():
+            thread.error_message.connect(self.display_error_message)
+
     def center_window(self):
         self.parent().center()
 

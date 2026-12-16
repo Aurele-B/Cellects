@@ -12,6 +12,9 @@ on:
       py_test:
         type: string
         default: '["3.14"]'
+      os:
+        type: string
+        default: '["ubuntu-latest","windows-latest","macos-latest"]'
       coverage:
         type: boolean
         default: false
@@ -47,7 +50,7 @@ jobs:
       fail-fast: false
       matrix:
         python: ${{ fromJson(inputs.py_test) }}
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: ${{ fromJson(inputs.os) }}
     steps:
       - uses: actions/checkout@v4
         with:

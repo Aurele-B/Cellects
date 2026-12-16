@@ -27,6 +27,7 @@ and distance transform analysis. Implements both Otsu thresholding and rolling w
 methods for image processing workflows.
 """
 import numpy as np
+from collections import defaultdict
 from cellects.image.morphological_operations import *
 from cellects.image.shape_descriptors import ShapeDescriptors
 from cellects.image.filters import sato_filter, frangi_filter, masked_vessel_filters
@@ -944,7 +945,6 @@ class EdgeIdentification:
         self.pad_distances = pad_distances
         self.t = t
         self.remaining_vertices = None
-        self.vertices = None
         self.growing_vertices = None
         self.im_shape = pad_skeleton.shape
         self.padding_removed: bool = False
@@ -955,7 +955,7 @@ class EdgeIdentification:
         # Create a set allowing two edges to connect the same two vertices only if they do not use the same pixel path
         self.detected_edge_keys: set[tuple[frozenset[int], frozenset[Coord]]] = set()
 
-        self.edge_pix_coord = np.zeros((0, 3), dtype=np.int32)
+        self.edges_coord = np.zeros((0, 3), dtype=np.int32)
 
     def run_edge_identification(self):
         """
@@ -1015,18 +1015,6 @@ class EdgeIdentification:
 
         Makes sure that there is only one connected component constituting the skeleton of the network and
         identifies all edges that are connected to a tip.
-
-        Attributes
-        ----------
-        pad_skeleton : ndarray of bool, modified
-            Boolean mask representing the pruned skeleton after isolating the largest connected component.
-        vertices_branching_tips : ndarray of int, shape (N, 2)
-            Coordinates of branching points that connect to tips in the skeleton structure.
-        edge_lengths : ndarray of float, shape (M,)
-            Lengths of edges connecting non-tip vertices to identified tip locations.
-        edge_pix_coord : list of array of int
-            Pixel coordinates for each edge path between connected skeleton elements.
-
         """
         self.pad_skeleton = keep_one_connected_component(self.pad_skeleton)
 
@@ -1147,7 +1135,7 @@ class EdgeIdentification:
         # Remove in distances the pixels removed in skeleton:
         self.pad_distances *= self.pad_skeleton
 
-        # # update edge_pix_coord
+        # # update edge_coord
         self.non_tip_vertices -= branches_to_remove
 
         self.get_vertices_and_tips_coord()
@@ -1198,7 +1186,6 @@ class EdgeIdentification:
             self.coord_to_vertex_map[coord] = idx
             self.vertex_to_coord_map[idx] = coord
 
-        self.vertices = None
         self.edge_to_vertices_map.clear()
         new_edge_lengths_by_id = {}
         new_edge_to_coord_map = {}
@@ -1251,6 +1238,7 @@ class EdgeIdentification:
             new_edge_pixels = set(zip(loop_coord[0][1:], loop_coord[1][1:]))
 
             self._update_edge_data(start, end, new_edge_length, new_edge_pixels)
+            self.edges_coord = dict_to_coord_table(self.edge_to_coord_map)
         elif len(self.tips_coord) == 2 and len(self.non_tip_vertices) == 0 and not self.edge_to_vertices_map:
             # Handle single edge case (two tips, no branches)
             tip_coords = sorted(self.tips_coord)
@@ -1279,12 +1267,12 @@ class EdgeIdentification:
         by removing already detected edges and their tips, then iterates through vertex
         clusters to explore and identify nearby edges.
         """
-        self.edge_pix_coord = dict_to_coord_table(self.edge_to_coord_map)
+        self.edges_coord = dict_to_coord_table(self.edge_to_coord_map)
         # I.1. Identify edges connected to touching vertices:
         # First, create another version of these arrays, where we remove every already detected edge and their tips
         cropped_skeleton = self.pad_skeleton.copy()
-        if self.edge_pix_coord.shape[0] > 0:
-            cropped_skeleton[self.edge_pix_coord[:, 0], self.edge_pix_coord[:, 1]] = 0
+        if self.edges_coord.shape[0] > 0:
+            cropped_skeleton[self.edges_coord[:, 0], self.edges_coord[:, 1]] = 0
         clear_coords_from_mask(cropped_skeleton, self.tips_coord)
 
         # non_tip_vertices does not need to be updated yet, because it only contains verified branching vertices
@@ -1351,7 +1339,7 @@ class EdgeIdentification:
         known vertices. It handles the removal of detected edges and
         updates the skeleton accordingly, to avoid detecting edges twice.
         """
-        self.edge_pix_coord = dict_to_coord_table(self.edge_to_coord_map)
+        self.edges_coord = dict_to_coord_table(self.edge_to_coord_map)
         # II/ Identify all remaining edges
         if self.new_level_vertices is not None:
             starting_vertices_coord = self.new_level_vertices | self.vertices_branching_tips
@@ -1360,8 +1348,8 @@ class EdgeIdentification:
             starting_vertices_coord = set(self.vertices_branching_tips)
         # Remove the detected edges from cropped_skeleton:
         cropped_skeleton = self.pad_skeleton.copy()
-        if self.edge_pix_coord.shape[0] > 0:
-            cropped_skeleton[self.edge_pix_coord[:, 0], self.edge_pix_coord[:, 1]] = 0
+        if self.edges_coord.shape[0] > 0:
+            cropped_skeleton[self.edges_coord[:, 0], self.edges_coord[:, 1]] = 0
 
         clear_coords_from_mask(cropped_skeleton, self.tips_coord)
         clear_coords_from_mask(cropped_skeleton, self.vertex_clusters_coord)
@@ -1389,10 +1377,10 @@ class EdgeIdentification:
         This method processes the skeleton image to find looping edges and updates
         the edge data structure accordingly.
         """
-        self.edge_pix_coord = dict_to_coord_table(self.edge_to_coord_map)
+        self.edges_coord = dict_to_coord_table(self.edge_to_coord_map)
         self.identified = np.zeros_like(self.pad_skeleton)
-        if self.edge_pix_coord.shape[0] > 0:
-            self.identified[self.edge_pix_coord[:, 0], self.edge_pix_coord[:, 1]] = 1
+        if self.edges_coord.shape[0] > 0:
+            self.identified[self.edges_coord[:, 0], self.edges_coord[:, 1]] = 1
         set_coords_in_mask(self.identified, self.non_tip_vertices, 1)
         set_coords_in_mask(self.identified, self.tips_coord, 1)
         unidentified = (1 - self.identified) * self.pad_skeleton
@@ -1413,15 +1401,15 @@ class EdgeIdentification:
             unique_vertices = unique_vertices[unique_vertices > 0]
             v_nb = len(unique_vertices)
             new_edge_lengths = edge_i.sum()
-            new_edge_pix_coord = np.transpose(np.vstack((np.nonzero(edge_i))))
-            new_edge_pix_coord = np.hstack((new_edge_pix_coord, np.repeat(1, new_edge_pix_coord.shape[0])[:, None]))
+            new_edges_coord = np.transpose(np.vstack((np.nonzero(edge_i))))
+            new_edges_coord = np.hstack((new_edges_coord, np.repeat(1, new_edges_coord.shape[0])[:, None]))
             if v_nb == 1:
                 start, end = unique_vertices[0], unique_vertices[0]
-                self._update_edge_data(start, end, new_edge_lengths, new_edge_pix_coord)
+                self._update_edge_data(start, end, new_edge_lengths, new_edges_coord)
             elif v_nb == 2:
                 # The edge loops around a group of connected vertices
                 start, end = unique_vertices[0], unique_vertices[1]
-                self._update_edge_data(start, end, new_edge_lengths, new_edge_pix_coord)
+                self._update_edge_data(start, end, new_edge_lengths, new_edges_coord)
                 # conn_v_nb, conn_v = cv2.connectedComponents((unique_vertices_im > 0).astype(np.uint8))
                 # if len(unique_vertices) == 2 and conn_v_nb == 2:
             elif v_nb > 2: # The question is: How to choose two vertices so that they link all missing pixels?
@@ -1437,11 +1425,11 @@ class EdgeIdentification:
                 start = np.unique(unique_vertices_im[start_coord[0], start_coord[1]])
                 end_coord = unique_vertices_coord[dist_to_pix2.argmin(), :]
                 end = np.unique(unique_vertices_im[end_coord[0], end_coord[1]])
-                self._update_edge_data(start, end, new_edge_lengths, new_edge_pix_coord)
+                self._update_edge_data(start, end, new_edge_lengths, new_edges_coord)
             else:
                 # v_nb is 0, Other edges blocked its access to vertices
                 edge_im = np.zeros_like(self.numbered_vertices)
-                edge_im[self.edge_pix_coord[:, 0], self.edge_pix_coord[:, 1]] = self.edge_pix_coord[:, 2]
+                edge_im[self.edges_coord[:, 0], self.edges_coord[:, 1]] = self.edges_coord[:, 2]
                 # Find these edges
                 connected_edges = dil_edge_i * edge_im
                 # Identify the two conflicting pixels
@@ -1478,16 +1466,16 @@ class EdgeIdentification:
                             self.edge_to_length_map[e2_id] -= 1
                         # Create new edge with these two pixels to connect with the two vertices
                         new_edge_lengths += 2
-                        new_edge_pix_coord = np.vstack((new_edge_pix_coord, [e1_coord[0], e1_coord[1], 1], [e2_coord[0], e2_coord[1], 1]))
-                        self._update_edge_data(start, end, new_edge_lengths, new_edge_pix_coord)
+                        new_edges_coord = np.vstack((new_edges_coord, [e1_coord[0], e1_coord[1], 1], [e2_coord[0], e2_coord[1], 1]))
+                        self._update_edge_data(start, end, new_edge_lengths, new_edges_coord)
                     else:
                         logging.error(f"t={self.t}, One long edge is not identified: i={loop_i} of length={edge_i.sum()} close to {len(unique_vertices)} vertices.")
                 else:
                     logging.error(f"t={self.t}, One long edge is not identified: i={loop_i} of length={edge_i.sum()} close to {len(unique_vertices)} vertices.")
 
-        self.edge_pix_coord = dict_to_coord_table(self.edge_to_coord_map)
-        if self.edge_pix_coord.shape[0] > 0:
-            self.identified[self.edge_pix_coord[:, 0], self.edge_pix_coord[:, 1]] = 1
+        self.edges_coord = dict_to_coord_table(self.edge_to_coord_map)
+        if self.edges_coord.shape[0] > 0:
+            self.identified[self.edges_coord[:, 0], self.edges_coord[:, 1]] = 1
 
     def clear_areas_of_1_or_2_unidentified_pixels(self):
         """Removes 1 or 2 pixel size non-identified areas from the skeleton.
@@ -1507,20 +1495,20 @@ class EdgeIdentification:
             if nb1 > 2:
                 # Removing it break the skel, look for neighbors (vertices, and if necessary, edges) to identify it.
                 edges = np.zeros_like(self.pad_skeleton)
-                edges[self.edge_pix_coord[:, 0], self.edge_pix_coord[:, 1]] = self.edge_pix_coord[:, 2]
-                new_edge_pix_coord_set = nonzero_to_set(self.unidentified_shapes == pix_i)
-                new_edge_pix_coord = coord_set_to_array(new_edge_pix_coord_set)
-                new_edge_length = len(new_edge_pix_coord)
+                edges[self.edges_coord[:, 0], self.edges_coord[:, 1]] = self.edges_coord[:, 2]
+                new_edges_coord_set = nonzero_to_set(self.unidentified_shapes == pix_i)
+                new_edges_coord = coord_set_to_array(new_edges_coord_set)
+                new_edge_length = len(new_edges_coord)
                 connected_vertices = []
                 if new_edge_length == 1:
                     # With one pixel length, look for vertices in its direct neighborhood
-                    dilated_coord = dilate_coord(new_edge_pix_coord)
+                    dilated_coord = dilate_coord(new_edges_coord, max_y=self.pad_skeleton.shape[0], max_x=self.pad_skeleton.shape[1])
                     connected_vertices = self.numbered_vertices[dilated_coord[:, 0], dilated_coord[:, 1]]
                     connected_vertices = connected_vertices[connected_vertices > 0]
                 else:
                     # With two pixel length, find a different vertex connected to ech of them
-                    dilated_coord1 = dilate_coord(new_edge_pix_coord[0, :])
-                    dilated_coord2 = dilate_coord(new_edge_pix_coord[1, :])
+                    dilated_coord1 = dilate_coord(new_edges_coord[0, :], max_y=self.pad_skeleton.shape[0], max_x=self.pad_skeleton.shape[1])
+                    dilated_coord2 = dilate_coord(new_edges_coord[1, :], max_y=self.pad_skeleton.shape[0], max_x=self.pad_skeleton.shape[1])
                     dilated_coord = np.vstack((dilated_coord1, dilated_coord2))
                     connected_vertices1 = self.numbered_vertices[dilated_coord1[:, 0], dilated_coord1[:, 1]]
                     connected_vertices2 = self.numbered_vertices[dilated_coord2[:, 0], dilated_coord2[:, 1]]
@@ -1532,15 +1520,15 @@ class EdgeIdentification:
                     # Make the edge connect two vertices
                     start = connected_vertices[0]
                     end = connected_vertices[-1]
-                    new_edge_pix_coord = np.hstack((new_edge_pix_coord, np.arange(1, new_edge_length + 1)[:, np.newaxis]))
-                    self._update_edge_data(start, end, new_edge_length, new_edge_pix_coord)
+                    new_edges_coord = np.hstack((new_edges_coord, np.arange(1, new_edge_length + 1)[:, np.newaxis]))
+                    self._update_edge_data(start, end, new_edge_length, new_edges_coord)
                 else:
                     # There must be an edge in the neighborhood: increase it with these pixels
                     connected_edges = edges[dilated_coord[:, 0], dilated_coord[:, 1]]
                     connected_edges = connected_edges[connected_edges > 0]
                     self.edge_to_length_map[connected_edges[0]] += new_edge_length
-                    self.edge_to_coord_map[connected_edges[0]] |= new_edge_pix_coord_set
-                self.identified[new_edge_pix_coord[:, 0], new_edge_pix_coord[:, 1]] = 1
+                    self.edge_to_coord_map[connected_edges[0]] |= new_edges_coord_set
+                self.identified[new_edges_coord[:, 0], new_edges_coord[:, 1]] = 1
             else:
                 self.pad_skeleton[y1:y2, x1:x2][self.unidentified_shapes[y1:y2, x1:x2] == pix_i] = 0
         if (self.identified > 0).sum() != self.pad_skeleton.sum():
@@ -1616,12 +1604,12 @@ class EdgeIdentification:
                 start_labels.append(self.numbered_vertices[start[0], start[1]])
                 end_labels.append(self.numbered_vertices[end[0], end[1]])
                 new_edge_lengths.append(new_edge_lengths_by_start[start])
-            new_edge_pix_coord = dict_to_coord_table(new_edge_to_coord_map)
+            new_edges_coord = dict_to_coord_table(new_edge_to_coord_map)
             self._update_edge_data(
                 np.array(start_labels, dtype=np.uint32),
                 np.array(end_labels, dtype=np.uint32),
                 np.array(new_edge_lengths, dtype=np.float64),
-                new_edge_pix_coord,
+                new_edges_coord,
             )
 
             no_new_connexion = {
@@ -1635,9 +1623,9 @@ class EdgeIdentification:
             cropped_non_tip_vertices -= vertices_to_crop
             starting_vertices_coord -= vertices_to_crop
 
-            if new_edge_pix_coord.shape[0] > 0:
+            if new_edges_coord.shape[0] > 0:
                 # Update cropped_skeleton to not identify each edge more than once
-                cropped_skeleton[new_edge_pix_coord[:, 0], new_edge_pix_coord[:, 1]] = 0
+                cropped_skeleton[new_edges_coord[:, 0], new_edges_coord[:, 1]] = 0
             vertices_to_crop_arr = coord_set_to_array(vertices_to_crop)
             # And the starting vertices that cannot connect anymore
             if vertices_to_crop_arr.shape[0] > 0:
@@ -1832,7 +1820,7 @@ class EdgeIdentification:
 
         # Sometimes, clearing vertices connecting 2 edges can create edge duplicates, so:
         self.clear_edge_duplicates()
-        self.edge_pix_coord = dict_to_coord_table(self.edge_to_coord_map)
+        self.edges_coord = dict_to_coord_table(self.edge_to_coord_map)
 
     def _remove_padding(self):
         """
@@ -1844,8 +1832,8 @@ class EdgeIdentification:
         using the `remove_padding` function.
         """
         if not self.padding_removed:
-            if self.edge_pix_coord.shape[0] > 0:
-                self.edge_pix_coord[:, :2] -= 1
+            if self.edges_coord.shape[0] > 0:
+                self.edges_coord[:, :2] -= 1
 
             self.edge_to_coord_map = unpad_edge_to_coord_map(self.edge_to_coord_map)
 
@@ -1879,7 +1867,7 @@ class EdgeIdentification:
                 raise ValueError(f"edge_to_coord_map[{edge_id}] contains out-of-bounds coordinates: {bad[:5]}")
 
 
-    def make_vertex_table(self, origin_contours: NDArray[np.uint8]=None, pseudopod_areas: NDArray=None):
+    def make_vertex_table(self, origin: NDArray[np.uint8]=None, pseudopod_areas: NDArray=None):
         """
         Generate a table for the vertices.
 
@@ -1891,10 +1879,10 @@ class EdgeIdentification:
 
         Parameters
         ----------
-        origin_contours : ndarray of uint8, optional
-            Binary map to identify food vertices. Default is `None`.
-        pseudopod_areas : ndarray, optional
-            Binary map to identify growing regions. Default is `None`.
+        origin : tuple or ndarray, optional
+            Coordinates or binary map to identify food vertices. Default is `None`.
+        pseudopod_areas : tuple or ndarray, optional
+            Coordinates or binary map to identify growing regions. Default is `None`.
 
         Notes
         -----
@@ -1915,17 +1903,26 @@ class EdgeIdentification:
             self.vertices_coord[tips_arr.shape[0]:, :2] = non_tip_arr
             self.vertices_coord[tips_arr.shape[0]:, 2] = self.numbered_vertices[non_tip_arr[:, 0], non_tip_arr[:, 1]]
 
-        if origin_contours is not None:
-            food_vertices = self.numbered_vertices[origin_contours > 0]
+        if origin is not None:
+            if isinstance(origin, tuple) or origin.shape[0] == 2:
+                food_vertices = self.numbered_vertices[origin[0], origin[1]]
+            elif origin.shape[1] == 2:
+                food_vertices = self.numbered_vertices[origin[:, 0], origin[:, 1]]
+            else:
+                food_vertices = self.numbered_vertices[origin > 0]
             food_vertices = food_vertices[food_vertices > 0]
             self.vertices_coord[np.isin(self.vertices_coord[:, 2], food_vertices), 4] = 1
 
-        if pseudopod_areas is not None and pseudopod_areas.shape[1] > 0:
-            growing = np.unique(self.numbered_vertices[pseudopod_areas[0], pseudopod_areas[1]])
+        if pseudopod_areas is not None:
+            if isinstance(pseudopod_areas, tuple) or pseudopod_areas.shape[0] == 2:
+                growing = self.numbered_vertices[pseudopod_areas[0], pseudopod_areas[1]]
+            elif pseudopod_areas.shape[1] == 2:
+                growing = self.numbered_vertices[pseudopod_areas[:, 0], pseudopod_areas[:, 1]]
+            else:
+                growing = self.numbered_vertices[pseudopod_areas > 0]
             growing = growing[growing > 0]
             if len(growing) > 0:
-                growing = np.isin(self.vertices_coord[:, 2], growing)
-                self.vertices_coord[growing, 4] = 2
+                self.vertices_coord[np.isin(self.vertices_coord[:, 2], growing), 4] = 2
 
         nb, sh, stats, cent = cv2.connectedComponentsWithStats((self.numbered_vertices > 0).astype(np.uint8))
         for i, v_i in enumerate(np.nonzero(stats[:, 4] > 1)[0][1:]):
@@ -1955,6 +1952,13 @@ class EdgeIdentification:
         if compute_BC:
             col_nb += 1
         self.edges_to_vertices = np.zeros((len(self.edge_to_vertices_map), col_nb), float)  # edge_id, vertex1, vertex2, length, average_width, int, BC
+        im_mean_int = greyscale.mean()
+        im_int_std = greyscale.std()
+        non_graph_mask = np.ones_like(greyscale, dtype=np.bool)
+        non_graph_mask[self.edges_coord[:, 0], self.edges_coord[:, 1]] = 0
+        lighter_background: bool = False
+        if non_graph_mask.any() and not non_graph_mask.all():
+            lighter_background = greyscale[non_graph_mask].mean() > greyscale[self.edges_coord[:, 0], self.edges_coord[:, 1]].mean()
 
         for idx, (edge_id, vertices) in enumerate(self.edge_to_vertices_map.items()):
             self.edges_to_vertices[idx, 0] = edge_id
@@ -1987,9 +1991,11 @@ class EdgeIdentification:
 
             v1_int = greyscale[v1_coord[0], v1_coord[1]]
             v2_int = greyscale[v2_coord[0], v2_coord[1]]
-            pix_ints = np.append(pix_ints, (v1_int, v2_int))
-            self.edges_to_vertices[idx, 5] = pix_ints.mean()
-
+            mean_int = np.append(pix_ints, (v1_int, v2_int)).mean()
+            if lighter_background:
+                self.edges_to_vertices[idx, 5] = im_mean_int - mean_int / im_int_std
+            else:
+                self.edges_to_vertices[idx, 5] = mean_int - im_mean_int / im_int_std
         if compute_BC:
             G = nx.Graph()
             G.add_edges_from(self.edge_to_vertices_map.values())
@@ -2313,60 +2319,134 @@ def window_on_edge(dims, edges, vertices, edge_id=None, vertex_id=None, padding:
             graph_im[vertex_coord[:, 0], vertex_coord[:, 1]] = vertex_coord[:, dim_nb]
     return graph_im[win_coord[0]:win_coord[1], win_coord[2]:win_coord[3]]
 
-def print_graph_disconnections(dims, edges, vertices):
-    """"Look for disconnections in a graph and print neighboring edge labels"""
-    # edges, vertices = e_t, v_t
-    if edges.shape[0] > 0:
-        if isinstance(edges, pd.DataFrame):
-            edges = np.array(edges.iloc[:, :3])
-        if isinstance(vertices, pd.DataFrame):
-            vertices = np.array(vertices.iloc[:, :3])
+def print_unknown_and_unused_vertices(edges_to_vertices, vertices, info: str=''):
+    """Check whether each vertex label exists in both tables"""
+    if isinstance(edges_to_vertices, pd.DataFrame):
+        used_vertices = set(edges_to_vertices["vertex1"]) | set(edges_to_vertices["vertex2"])
+    else:
+        used_vertices = set(edges_to_vertices[:, 1]) | set(edges_to_vertices[:, 2])
+    if isinstance(vertices, pd.DataFrame):
+        known_vertices = set(vertices["vertex_id"])
+    else:
+        known_vertices = set(vertices[:, 2])
+    unknown = used_vertices - known_vertices
+    if unknown:
+        print(f"{info}vertices table misses vertices: {list(unknown)[:10]}")
+    unused = known_vertices - used_vertices
+    if unused:
+        print(f"{info}edges_to_vertices table misses vertices: {list(unused)[:10]}")
+
+def print_unknown_and_unused_edges(edges_to_vertices, edges, info: str=''):
+    """Check whether each edge label exists in both tables"""
+    e_coord = edges.copy()
+    if isinstance(edges_to_vertices, pd.DataFrame):
+        used_edge = set(edges_to_vertices['edge_id'])
+    else:
+        used_edge = set(edges_to_vertices[:, 0])
+    if isinstance(e_coord, pd.DataFrame):
+        if 't' in e_coord.columns:
+            del e_coord['t']
+        known_edge = set(e_coord.iloc[:, 2])
+    else:
+        known_edge = set(e_coord[:, 2])
+    unknown = used_edge - known_edge
+    if unknown:
+        if isinstance(edges_to_vertices, pd.DataFrame):
+            null_len = set(edges_to_vertices.loc[edges_to_vertices['length'] == 0, 'edge_id'])
+        else:
+            null_len = set(edges_to_vertices[edges_to_vertices[:, 3] == 0, 0])
+        unknown -= null_len
+        if unknown:
+            print(f"{info}edges table misses edges: {list(unknown)[:10]}")
+    unused = known_edge - used_edge
+    if unused:
+        print(f"{info}edges_to_vertices table misses edges: {list(unused)[:10]}")
+
+def print_graph_disconnections(dims, edges, vertices, edges_to_vertices, info: str=''):
+    """Look for disconnections in a graph and print neighboring edge labels"""
+    v_coord = vertices.copy()
+    e_coord = edges.copy()
+    if e_coord.shape[0] > 0:
+        if isinstance(e_coord, pd.DataFrame):
+            if 't' in e_coord.columns:
+                del e_coord['t']
+            e_coord = np.array(e_coord.iloc[:, :3])
+        if isinstance(v_coord, pd.DataFrame):
+            if 't' in v_coord.columns:
+                del v_coord['t']
+            v_coord = np.array(v_coord.iloc[:, :3])
         graph_im = np.zeros(dims, dtype=np.uint8)
-        graph_im[edges[:, 0], edges[:, 1]] = 1
-        graph_im[vertices[:, 0], vertices[:, 1]] = 1
+        graph_im[e_coord[:, 0], e_coord[:, 1]] = 1
+        graph_im[v_coord[:, 0], v_coord[:, 1]] = 1
         nb, c_im = cv2.connectedComponents(graph_im)
         if nb == 0:
-            print(f'Empty image')
+            print(f'{info}Empty image')
         elif nb > 2:
             edges_im = np.zeros(dims, dtype=np.uint32)
-            edges_im[edges[:, 0], edges[:, 1]] = edges[:, 2]
+            edges_im[e_coord[:, 0], e_coord[:, 1]] = e_coord[:, 2]
             edges_labels = []
             for _i in range(2, nb):
                 edges_labels.append(edges_im[c_im == _i][0])
-            print(f'The graph is not connected, potential edges near disconnections are: {edges_labels}')
+            print(f'{info}Using edges and vertices tables, the graph is not connected, potential edges near disconnections are: {edges_labels}')
+    if edges_to_vertices.shape[0] > 0:
+        if isinstance(edges_to_vertices, pd.DataFrame):
+            vertex1, vertex2 = edges_to_vertices["vertex1"], edges_to_vertices["vertex2"]
+        else:
+            vertex1, vertex2 = edges_to_vertices[:, 1], edges_to_vertices[:, 2]
+        adjacency = defaultdict(set)
+        for u, v in zip(vertex1, vertex2):
+            adjacency[u].add(v)
+            adjacency[v].add(u)
+        used_vertices = set(vertex1) | set(vertex2)
+        seen = set()
+        stack = [next(iter(used_vertices))]
+        while stack:
+            u = stack.pop()
+            if u in seen:
+                continue
+            seen.add(u)
+            stack.extend(adjacency[u] - seen)
+
+        if seen != used_vertices:
+            disconnected_vertices = used_vertices - seen
+            print(f'{info}Using edges_to_vertices table, the graph is not connected, disconnected vertices are: {list(disconnected_vertices)[:10]}')
 
 
-def print_wrong_edge_to_vertex_connections(edges_to_vertices, coord_by_edge, coord_by_vertex):
+def print_wrong_edge_to_vertex_connections(edges_to_vertices, coord_by_edge, coord_by_vertex, info: str=''):
     """Browse the graph and check whether edges really are connected to their assigned vertices"""
-    # edges_to_vertices = e_to_v_t.copy()
+    e2v = edges_to_vertices.copy()
     # This functions tests whether the two endpoints of each edge are connected to the vertex(ices)
     if len(coord_by_edge) > 0:
-        if isinstance(edges_to_vertices, pd.DataFrame):
-            edges_to_vertices = np.array(edges_to_vertices.iloc[:, :edges_to_vertices.shape[1] - 1])
-        loop_bool = edges_to_vertices[:, 1] == edges_to_vertices[:, 2]
-        for _i in range(edges_to_vertices.shape[0]):
-            edge_i = edges_to_vertices[_i, :]
+        if isinstance(e2v, pd.DataFrame):
+            if 't' in e2v.columns:
+                del e2v['t']
+            e2v = np.array(e2v.iloc[:, :4])
+        loop_bool = e2v[:, 1] == e2v[:, 2]
+        for row_i in range(e2v.shape[0]):
+            edge_i = e2v[row_i, :]
             edge_id = edge_i[0]
             vertex1 = edge_i[1]
             vertex2 = edge_i[2]
             v1_coord = coord_by_vertex[vertex1]
             v2_coord = coord_by_vertex[vertex2]
+            if len(v1_coord) == 3:
+                raise ValueError(f'{info}coord_by_edge and coord_by_vertex should not include time dimension.')
             if edge_i[3] == 0:
-                # Check that the both vertices are connected together
+                # If edge length is null, check that its vertices are connected together
                 if not is_8_connected(v1_coord, v2_coord):
-                    print(f'The vertices of edge {edge_id} of length 0 are not connected together')
+                    print(f'{info}The vertices of edge {edge_id} of length 0 are not connected together')
             else:
                 edge_pix_i = coord_by_edge[edge_id]
-                if loop_bool[_i]:
+                if loop_bool[row_i]:
                     if not np.array_equal(v1_coord, v2_coord):
-                        print(f'Edge {edge_id} is labelled as a loop but its vertices are different')
+                        print(f'{info}Edge {edge_id} is labelled as a loop but its vertices are different')
                     else:
                         if not is_8_connected(v1_coord, edge_pix_i):
-                            print(f'Loop edge {edge_id} is not connected to vertex {vertex1}')
+                            print(f'{info}Loop edge {edge_id} is not connected to vertex {vertex1}')
 
                 if not is_8_connected(v1_coord, edge_pix_i):
-                    print(f'Edge {edge_id} is not connected to vertex {vertex1}')
+                    print(f'{info}Edge {edge_id} is not connected to vertex {vertex1}')
 
                 if not is_8_connected(v2_coord, edge_pix_i):
-                    print(f'Edge {edge_id} is not connected to vertex {vertex2}')
+                    print(f'{info}Edge {edge_id} is not connected to vertex {vertex2}')
 

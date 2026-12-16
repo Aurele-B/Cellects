@@ -70,6 +70,7 @@ jobs:
       ref: ${{ needs.resolve.outputs.ref }}
       py_build: "3.14"
       py_test: '["3.14"]'
+      os: '["ubuntu-latest"]'
       coverage: true
 
   coverage-badge:

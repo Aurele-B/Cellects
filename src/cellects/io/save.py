@@ -63,7 +63,7 @@ def write_video(np_array: NDArray[np.uint8], vid_name: str, is_color: bool=True,
             vid_name += '.mp4'
             vid_ext = '.mp4'
         if vid_ext =='.mp4':
-            fourcc = 0x7634706d# VideoWriter_fourcc(*'FMP4') #(*'MP4V') (*'h265') (*'x264') (*'DIVX')
+            fourcc = cv2.VideoWriter_fourcc(*'avc1')
         else:
             fourcc = cv2.VideoWriter_fourcc('F', 'F', 'V', '1')  # lossless
         size = np_array.shape[2], np_array.shape[1]

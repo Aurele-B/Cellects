@@ -98,7 +98,7 @@ def make_one_dict_per_filtering():
                 filter_spec['filter1_param'] = [sigma]
                 one_dict_per_filtering.append(filter_spec)
         elif filter_type == 'Laplace':
-            for ksize in [3, 4, 5, 7, 9, 11, 15, 21]:
+            for ksize in [3, 5, 7, 9, 11, 15, 21]:
                 filter_spec = default_filter_spec.copy()
                 filter_spec['filter1_type'] = filter_type
                 filter_spec['filter1_param'] = [ksize]

@@ -53,7 +53,7 @@ class GraphTracking:
         Accumulated vertex data; populated after tracking.
     edges_to_vertices : np.ndarray or None
         Accumulated edge data; populated after tracking.
-    edge_pix_coord : np.ndarray or None
+    edges_coord : np.ndarray or None
         Pixel coordinates belonging to each edge; populated after tracking.
     """
     def __init__(self, converted_video: NDArray, coord_network: NDArray, arena_label: int,
@@ -132,7 +132,7 @@ class GraphTracking:
             self.origin_contours = None
         self.vertices_coord = None
         self.edges_to_vertices = None
-        self.edge_pix_coord = None
+        self.edges_coord = None
         logging.info(f"Arena n°{arena_label}. Starting graph extraction.")
 
 
@@ -154,7 +154,7 @@ class GraphTracking:
         if self.coord_network.shape[1] == 0:
             self.vertex_table = np.empty((0, 7))
             self.edges_to_vertices = np.empty((0, 7))
-            self.edge_pix_coord = np.empty((0, 4))
+            self.edges_coord = np.empty((0, 4))
         else:
             for t in np.arange(self.starting_time, self.dims[0]):
                 computed_network = self.extract_graph(t)
@@ -184,7 +184,7 @@ class GraphTracking:
         * Padding is added before skeletonisation and removed before the
           result is returned.
         * Vertex and edge tables are accumulated in the instance attributes
-          ``vertex_table``, ``edges_to_vertices`` and ``edge_pix_coord``.
+          ``vertex_table``, ``edges_to_vertices`` and ``edges_coord``.
         * When ``self.coord_pseudopods`` is provided, its coordinates are used
           as growing areas during vertex identification.
         """
@@ -213,8 +213,8 @@ class GraphTracking:
                 edge_id.make_edge_table(self.converted_video[t, ...])
                 pad_skeleton[edge_id.vertices_coord[:, 0], edge_id.vertices_coord[:, 1]] = 2
 
-                edge_id.edge_pix_coord = np.hstack(
-                    (np.repeat(t, edge_id.edge_pix_coord.shape[0])[:, None], edge_id.edge_pix_coord))
+                edge_id.edges_coord = np.hstack(
+                    (np.repeat(t, edge_id.edges_coord.shape[0])[:, None], edge_id.edges_coord))
                 edge_id.vertices_coord = np.hstack(
                     (np.repeat(t, edge_id.vertices_coord.shape[0])[:, None], edge_id.vertices_coord))
                 edge_id.edges_to_vertices = np.hstack(
@@ -222,11 +222,11 @@ class GraphTracking:
                 if self.vertices_coord is None:
                     self.vertices_coord = edge_id.vertices_coord.copy()
                     self.edges_to_vertices = edge_id.edges_to_vertices.copy()
-                    self.edge_pix_coord = edge_id.edge_pix_coord.copy()
+                    self.edges_coord = edge_id.edges_coord.copy()
                 else:
                     self.vertices_coord = np.vstack((self.vertices_coord, edge_id.vertices_coord))
                     self.edges_to_vertices = np.vstack((self.edges_to_vertices, edge_id.edges_to_vertices))
-                    self.edge_pix_coord = np.vstack((self.edge_pix_coord, edge_id.edge_pix_coord))
+                    self.edges_coord = np.vstack((self.edges_coord, edge_id.edges_coord))
             return un_pad(pad_skeleton)
         else:
             return computed_network
@@ -243,7 +243,7 @@ class GraphTracking:
 
             - ``vertex_table``: iterable of vertex records.
             - ``edges_to_vertices``: iterable of edge records.
-            - ``edge_pix_coord``: iterable of edge‑pixel coordinate records.
+            - ``edges_coord``: iterable of edge‑pixel coordinate records.
             - ``arena_label``: label used in the output filenames.
             - ``dims``: video dimensions (t, y, x) saved in the filenames to ease video reconstruction.
 
@@ -263,7 +263,7 @@ class GraphTracking:
         - ``edges_coord{arena_label}_t{t}_y{y}_x{x}.csv``
         """
         if self.vertices_coord is not None:
-            self.vertices_coord = pd.DataFrame(self.vertices_coord, columns=["t", "y", "x", "vertex_id", "is_tip", "is_large_and_dense",
+            self.vertices_coord = pd.DataFrame(self.vertices_coord, columns=["t", "y", "x", "vertex_id", "is_tip", "is_large_area",
                                                                "is_vertex_connected"])
             self.vertices_coord.to_csv(
                 f"vertices_coord{self.arena_label}_t{self.dims[0]}_y{self.dims[1]}_x{self.dims[2]}.csv",
@@ -274,8 +274,8 @@ class GraphTracking:
             self.edges_to_vertices.to_csv(
                 f"edges_to_vertices{self.arena_label}_t{self.dims[0]}_y{self.dims[1]}_x{self.dims[2]}.csv",
                 index=False)
-        if self.edge_pix_coord is not None:
-            self.edge_pix_coord = pd.DataFrame(self.edge_pix_coord, columns=["t", "y", "x", "edge_id"])
-            self.edge_pix_coord.to_csv(
+        if self.edges_coord is not None:
+            self.edges_coord = pd.DataFrame(self.edges_coord, columns=["t", "y", "x", "edge_id"])
+            self.edges_coord.to_csv(
                 f"edges_coord{self.arena_label}_t{self.dims[0]}_y{self.dims[1]}_x{self.dims[2]}.csv",
                 index=False)
