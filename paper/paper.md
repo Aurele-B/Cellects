@@ -115,11 +115,11 @@ The generative model ‘Devstral-Small-2507’ was used to generate initial draf
 Aurèle Boussard: aurele.boussard@gmail.com, ORCID: 0000-0002-6083-4272
 
 ## Data and code availability
-The Windows and macOS versions are accessible via the following link: https://github.com/Aurele-B/Cellects/releases. 
+The Windows and macOS versions are accessible via the following link: [https://github.com/Aurele-B/Cellects/releases](https://github.com/Aurele-B/Cellects/releases).
 
-The software documentation is available at https://aurele-b.github.io/Cellects and its source code can be found at https://github.com/Aurele-B/Cellects.
+The software documentation is available at [https://aurele-b.github.io/Cellects](https://aurele-b.github.io/Cellects) and its source code can be found at [https://github.com/Aurele-B/Cellects](https://github.com/Aurele-B/Cellects).
 
-To access the data, refer to:
-https://doi.org/10.5281/zenodo.23121341
+To access the data, refer to the DOI: 
+[10.5281/zenodo.23121340](https://doi.org/10.5281/zenodo.23121340)
 
 # References
