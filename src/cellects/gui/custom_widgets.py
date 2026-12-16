@@ -7,7 +7,6 @@ from PySide6.QtGui import Qt, QImage, QPixmap, QFont,QFontMetrics, QPainter, QDo
 import numpy as np
 from numpy.typing import NDArray
 import cv2
-import traceback
 
 """
 Get every available font:
@@ -1017,25 +1016,3 @@ class MainTabsWidget(QtWidgets.QPushButton):
     def is_night_mode(self):
         """Check if night mode is enabled."""
         return self._night_mode
-
-
-class BaseThread(QtCore.QThread):
-    """
-    Wrapper of QtCore.QThread, allowing to run computational-demanding tasks on threads different from the GUI.
-    This wrapper allows all python errors to be transmitted to the GUI through message_from_thread.
-
-    Signals
-    -------
-    error_message : Signal(str)
-
-    Notes
-    -----
-    This class uses `QThread` to manage the process asynchronously.
-    """
-    error_message = QtCore.Signal(str, str)
-
-    def run(self):
-        try:
-            self.work()
-        except Exception as exc:
-            self.error_message.emit(str(exc), traceback.format_exc())

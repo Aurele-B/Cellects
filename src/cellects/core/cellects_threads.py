@@ -31,6 +31,7 @@ import cv2
 from numba.typed import Dict as TDict
 import numpy as np
 from math import prod
+import traceback
 from PySide6 import QtCore
 from cellects.core.program_organizer import ProgramOrganizer
 from cellects.image.morphological_operations import cross_33, create_mask, draw_img_with_mask, get_contours, keep_one_connected_component, cc, CompareNeighborsWithValue, box_counting_dimension, prepare_box_counting
@@ -43,8 +44,30 @@ from cellects.video.graph_tracking import GraphTracking
 from cellects.video.motion_analysis import MotionAnalysis
 from cellects.video.network_tracking import NetworkTracking
 from cellects.video.oscillations_tracking import OscillationsTracking
-from cellects.gui.custom_widgets import BaseThread
 from psutil import virtual_memory
+
+
+class BaseThread(QtCore.QThread):
+    """
+    Wrapper of QtCore.QThread, allowing to run computational-demanding tasks on threads different from the GUI.
+    This wrapper allows all python errors to be transmitted to the GUI through message_from_thread.
+
+    Signals
+    -------
+    error_message : Signal(str)
+
+    Notes
+    -----
+    This class uses `QThread` to manage the process asynchronously.
+    """
+    error_message = QtCore.Signal(str, str)
+
+    def run(self):
+        try:
+            self.work()
+        except Exception as exc:
+            self.error_message.emit(str(exc), traceback.format_exc())
+
 
 class LoadDataToRunCellectsQuicklyThread(BaseThread):
     """
