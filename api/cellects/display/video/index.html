@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../../../static/icon-128.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -3022,7 +3022,7 @@
                 <code>video</code>
             </td>
             <td>
-                  <code><span title="numpy.ndarray">ndarray</span></code>
+                  <code>ndarray</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3153,113 +3153,113 @@ OpenCV dependencies are met.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/cellects/display/video.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-10">10</a></span>
-<span class="normal"><a href="#__codelineno-0-11">11</a></span>
-<span class="normal"><a href="#__codelineno-0-12">12</a></span>
-<span class="normal"><a href="#__codelineno-0-13">13</a></span>
-<span class="normal"><a href="#__codelineno-0-14">14</a></span>
-<span class="normal"><a href="#__codelineno-0-15">15</a></span>
-<span class="normal"><a href="#__codelineno-0-16">16</a></span>
-<span class="normal"><a href="#__codelineno-0-17">17</a></span>
-<span class="normal"><a href="#__codelineno-0-18">18</a></span>
-<span class="normal"><a href="#__codelineno-0-19">19</a></span>
-<span class="normal"><a href="#__codelineno-0-20">20</a></span>
-<span class="normal"><a href="#__codelineno-0-21">21</a></span>
-<span class="normal"><a href="#__codelineno-0-22">22</a></span>
-<span class="normal"><a href="#__codelineno-0-23">23</a></span>
-<span class="normal"><a href="#__codelineno-0-24">24</a></span>
-<span class="normal"><a href="#__codelineno-0-25">25</a></span>
-<span class="normal"><a href="#__codelineno-0-26">26</a></span>
-<span class="normal"><a href="#__codelineno-0-27">27</a></span>
-<span class="normal"><a href="#__codelineno-0-28">28</a></span>
-<span class="normal"><a href="#__codelineno-0-29">29</a></span>
-<span class="normal"><a href="#__codelineno-0-30">30</a></span>
-<span class="normal"><a href="#__codelineno-0-31">31</a></span>
-<span class="normal"><a href="#__codelineno-0-32">32</a></span>
-<span class="normal"><a href="#__codelineno-0-33">33</a></span>
-<span class="normal"><a href="#__codelineno-0-34">34</a></span>
-<span class="normal"><a href="#__codelineno-0-35">35</a></span>
-<span class="normal"><a href="#__codelineno-0-36">36</a></span>
-<span class="normal"><a href="#__codelineno-0-37">37</a></span>
-<span class="normal"><a href="#__codelineno-0-38">38</a></span>
-<span class="normal"><a href="#__codelineno-0-39">39</a></span>
-<span class="normal"><a href="#__codelineno-0-40">40</a></span>
-<span class="normal"><a href="#__codelineno-0-41">41</a></span>
-<span class="normal"><a href="#__codelineno-0-42">42</a></span>
-<span class="normal"><a href="#__codelineno-0-43">43</a></span>
-<span class="normal"><a href="#__codelineno-0-44">44</a></span>
-<span class="normal"><a href="#__codelineno-0-45">45</a></span>
-<span class="normal"><a href="#__codelineno-0-46">46</a></span>
-<span class="normal"><a href="#__codelineno-0-47">47</a></span>
-<span class="normal"><a href="#__codelineno-0-48">48</a></span>
-<span class="normal"><a href="#__codelineno-0-49">49</a></span>
-<span class="normal"><a href="#__codelineno-0-50">50</a></span>
-<span class="normal"><a href="#__codelineno-0-51">51</a></span>
-<span class="normal"><a href="#__codelineno-0-52">52</a></span>
-<span class="normal"><a href="#__codelineno-0-53">53</a></span>
-<span class="normal"><a href="#__codelineno-0-54">54</a></span>
-<span class="normal"><a href="#__codelineno-0-55">55</a></span>
-<span class="normal"><a href="#__codelineno-0-56">56</a></span>
-<span class="normal"><a href="#__codelineno-0-57">57</a></span>
-<span class="normal"><a href="#__codelineno-0-58">58</a></span>
-<span class="normal"><a href="#__codelineno-0-59">59</a></span>
-<span class="normal"><a href="#__codelineno-0-60">60</a></span>
-<span class="normal"><a href="#__codelineno-0-61">61</a></span>
-<span class="normal"><a href="#__codelineno-0-62">62</a></span>
-<span class="normal"><a href="#__codelineno-0-63">63</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-10" name="__codelineno-0-10"></a><span class="k">def</span><span class="w"> </span><span class="nf">movie</span><span class="p">(</span><span class="n">video</span><span class="p">,</span> <span class="n">increase_contrast</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11"></a><span class="w">    </span><span class="sd">"""</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12"></a><span class="sd">    Summary</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13"></a><span class="sd">    -------</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14"></a><span class="sd">    Processes a video to display each frame with optional contrast increase and resizing.</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15"></a>
-<a id="__codelineno-0-16" name="__codelineno-0-16"></a><span class="sd">    Parameters</span>
-<a id="__codelineno-0-17" name="__codelineno-0-17"></a><span class="sd">    ----------</span>
-<a id="__codelineno-0-18" name="__codelineno-0-18"></a><span class="sd">    video : numpy.ndarray</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19"></a><span class="sd">        The input video represented as a 3D NumPy array.</span>
-<a id="__codelineno-0-20" name="__codelineno-0-20"></a><span class="sd">    increase_contrast : bool, optional</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21"></a><span class="sd">        Flag to increase the contrast of each frame (default is True).</span>
-<a id="__codelineno-0-22" name="__codelineno-0-22"></a>
-<a id="__codelineno-0-23" name="__codelineno-0-23"></a><span class="sd">    Other Parameters</span>
-<a id="__codelineno-0-24" name="__codelineno-0-24"></a><span class="sd">    ----------------</span>
-<a id="__codelineno-0-25" name="__codelineno-0-25"></a><span class="sd">    keyboard : int, optional</span>
-<a id="__codelineno-0-26" name="__codelineno-0-26"></a><span class="sd">        Key to wait for during the display of each frame.</span>
-<a id="__codelineno-0-27" name="__codelineno-0-27"></a><span class="sd">    increase_contrast : bool, optional</span>
-<a id="__codelineno-0-28" name="__codelineno-0-28"></a><span class="sd">        Whether to increase contrast for the displayed frames.</span>
-<a id="__codelineno-0-29" name="__codelineno-0-29"></a>
-<a id="__codelineno-0-30" name="__codelineno-0-30"></a><span class="sd">    Returns</span>
-<a id="__codelineno-0-31" name="__codelineno-0-31"></a><span class="sd">    -------</span>
-<a id="__codelineno-0-32" name="__codelineno-0-32"></a><span class="sd">    None</span>
-<a id="__codelineno-0-33" name="__codelineno-0-33"></a>
-<a id="__codelineno-0-34" name="__codelineno-0-34"></a><span class="sd">    Raises</span>
-<a id="__codelineno-0-35" name="__codelineno-0-35"></a><span class="sd">    ------</span>
-<a id="__codelineno-0-36" name="__codelineno-0-36"></a><span class="sd">    ValueError</span>
-<a id="__codelineno-0-37" name="__codelineno-0-37"></a><span class="sd">        If `video` is not a 3D NumPy array.</span>
-<a id="__codelineno-0-38" name="__codelineno-0-38"></a>
-<a id="__codelineno-0-39" name="__codelineno-0-39"></a><span class="sd">    Notes</span>
-<a id="__codelineno-0-40" name="__codelineno-0-40"></a><span class="sd">    -----</span>
-<a id="__codelineno-0-41" name="__codelineno-0-41"></a><span class="sd">    This function uses OpenCV's `imshow` to display each frame. Ensure that the required</span>
-<a id="__codelineno-0-42" name="__codelineno-0-42"></a><span class="sd">    OpenCV dependencies are met.</span>
-<a id="__codelineno-0-43" name="__codelineno-0-43"></a>
-<a id="__codelineno-0-44" name="__codelineno-0-44"></a><span class="sd">    Examples</span>
-<a id="__codelineno-0-45" name="__codelineno-0-45"></a><span class="sd">    --------</span>
-<a id="__codelineno-0-46" name="__codelineno-0-46"></a><span class="sd">    &gt;&gt;&gt; movie(video)</span>
-<a id="__codelineno-0-47" name="__codelineno-0-47"></a><span class="sd">    Processes and displays a video with default settings.</span>
-<a id="__codelineno-0-48" name="__codelineno-0-48"></a><span class="sd">    &gt;&gt;&gt; movie(video, keyboard=0)</span>
-<a id="__codelineno-0-49" name="__codelineno-0-49"></a><span class="sd">    Processes and displays a video waiting for the SPACE key between frames.</span>
-<a id="__codelineno-0-50" name="__codelineno-0-50"></a><span class="sd">    &gt;&gt;&gt; movie(video, increase_contrast=False)</span>
-<a id="__codelineno-0-51" name="__codelineno-0-51"></a><span class="sd">    Processes and displays a video without increasing contrast.</span>
-<a id="__codelineno-0-52" name="__codelineno-0-52"></a>
-<a id="__codelineno-0-53" name="__codelineno-0-53"></a><span class="sd">    """</span>
-<a id="__codelineno-0-54" name="__codelineno-0-54"></a>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">video</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
-<a id="__codelineno-0-55" name="__codelineno-0-55"></a>        <span class="n">image</span> <span class="o">=</span> <span class="n">video</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:]</span>
-<a id="__codelineno-0-56" name="__codelineno-0-56"></a>        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">image</span><span class="p">):</span>
-<a id="__codelineno-0-57" name="__codelineno-0-57"></a>            <span class="k">if</span> <span class="n">increase_contrast</span><span class="p">:</span>
-<a id="__codelineno-0-58" name="__codelineno-0-58"></a>                <span class="n">image</span> <span class="o">=</span> <span class="n">bracket_to_uint8_image_contrast</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
-<a id="__codelineno-0-59" name="__codelineno-0-59"></a>            <span class="n">final_img</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">resize</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="mi">500</span><span class="p">))</span>
-<a id="__codelineno-0-60" name="__codelineno-0-60"></a>            <span class="n">cv2</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="s1">'Motion analysis'</span><span class="p">,</span> <span class="n">final_img</span><span class="p">)</span>
-<a id="__codelineno-0-61" name="__codelineno-0-61"></a>            <span class="k">if</span> <span class="n">cv2</span><span class="o">.</span><span class="n">waitKey</span><span class="p">(</span><span class="mi">25</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mh">0xFF</span> <span class="o">==</span> <span class="nb">ord</span><span class="p">(</span><span class="s1">'q'</span><span class="p">):</span>
-<a id="__codelineno-0-62" name="__codelineno-0-62"></a>                <span class="k">break</span>
-<a id="__codelineno-0-63" name="__codelineno-0-63"></a>    <span class="n">cv2</span><span class="o">.</span><span class="n">destroyAllWindows</span><span class="p">()</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-10">10</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-11">11</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-12">12</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-13">13</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-14">14</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-15">15</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-16">16</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-17">17</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-18">18</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-19">19</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-20">20</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-21">21</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-22">22</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-23">23</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-24">24</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-25">25</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-26">26</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-27">27</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-28">28</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-29">29</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-30">30</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-31">31</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-32">32</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-33">33</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-34">34</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-35">35</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-36">36</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-37">37</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-38">38</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-39">39</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-40">40</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-41">41</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-42">42</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-43">43</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-44">44</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-45">45</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-46">46</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-47">47</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-48">48</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-49">49</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-50">50</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-51">51</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-52">52</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-53">53</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-54">54</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-55">55</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-56">56</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-57">57</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-58">58</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-59">59</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-60">60</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-61">61</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-62">62</a></span>
+<span class="normal"><a href="#cellects.display.video.movie--source--__codelineno-0-63">63</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="cellects.display.video.movie--source--__codelineno-0-10" name="cellects.display.video.movie--source--__codelineno-0-10"></a><span class="k">def</span><span class="w"> </span><span class="nf">movie</span><span class="p">(</span><span class="n">video</span><span class="p">,</span> <span class="n">increase_contrast</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-11" name="cellects.display.video.movie--source--__codelineno-0-11"></a><span class="w">    </span><span class="sd">"""</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-12" name="cellects.display.video.movie--source--__codelineno-0-12"></a><span class="sd">    Summary</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-13" name="cellects.display.video.movie--source--__codelineno-0-13"></a><span class="sd">    -------</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-14" name="cellects.display.video.movie--source--__codelineno-0-14"></a><span class="sd">    Processes a video to display each frame with optional contrast increase and resizing.</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-15" name="cellects.display.video.movie--source--__codelineno-0-15"></a>
+<a id="cellects.display.video.movie--source--__codelineno-0-16" name="cellects.display.video.movie--source--__codelineno-0-16"></a><span class="sd">    Parameters</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-17" name="cellects.display.video.movie--source--__codelineno-0-17"></a><span class="sd">    ----------</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-18" name="cellects.display.video.movie--source--__codelineno-0-18"></a><span class="sd">    video : numpy.ndarray</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-19" name="cellects.display.video.movie--source--__codelineno-0-19"></a><span class="sd">        The input video represented as a 3D NumPy array.</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-20" name="cellects.display.video.movie--source--__codelineno-0-20"></a><span class="sd">    increase_contrast : bool, optional</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-21" name="cellects.display.video.movie--source--__codelineno-0-21"></a><span class="sd">        Flag to increase the contrast of each frame (default is True).</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-22" name="cellects.display.video.movie--source--__codelineno-0-22"></a>
+<a id="cellects.display.video.movie--source--__codelineno-0-23" name="cellects.display.video.movie--source--__codelineno-0-23"></a><span class="sd">    Other Parameters</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-24" name="cellects.display.video.movie--source--__codelineno-0-24"></a><span class="sd">    ----------------</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-25" name="cellects.display.video.movie--source--__codelineno-0-25"></a><span class="sd">    keyboard : int, optional</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-26" name="cellects.display.video.movie--source--__codelineno-0-26"></a><span class="sd">        Key to wait for during the display of each frame.</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-27" name="cellects.display.video.movie--source--__codelineno-0-27"></a><span class="sd">    increase_contrast : bool, optional</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-28" name="cellects.display.video.movie--source--__codelineno-0-28"></a><span class="sd">        Whether to increase contrast for the displayed frames.</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-29" name="cellects.display.video.movie--source--__codelineno-0-29"></a>
+<a id="cellects.display.video.movie--source--__codelineno-0-30" name="cellects.display.video.movie--source--__codelineno-0-30"></a><span class="sd">    Returns</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-31" name="cellects.display.video.movie--source--__codelineno-0-31"></a><span class="sd">    -------</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-32" name="cellects.display.video.movie--source--__codelineno-0-32"></a><span class="sd">    None</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-33" name="cellects.display.video.movie--source--__codelineno-0-33"></a>
+<a id="cellects.display.video.movie--source--__codelineno-0-34" name="cellects.display.video.movie--source--__codelineno-0-34"></a><span class="sd">    Raises</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-35" name="cellects.display.video.movie--source--__codelineno-0-35"></a><span class="sd">    ------</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-36" name="cellects.display.video.movie--source--__codelineno-0-36"></a><span class="sd">    ValueError</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-37" name="cellects.display.video.movie--source--__codelineno-0-37"></a><span class="sd">        If `video` is not a 3D NumPy array.</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-38" name="cellects.display.video.movie--source--__codelineno-0-38"></a>
+<a id="cellects.display.video.movie--source--__codelineno-0-39" name="cellects.display.video.movie--source--__codelineno-0-39"></a><span class="sd">    Notes</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-40" name="cellects.display.video.movie--source--__codelineno-0-40"></a><span class="sd">    -----</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-41" name="cellects.display.video.movie--source--__codelineno-0-41"></a><span class="sd">    This function uses OpenCV's `imshow` to display each frame. Ensure that the required</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-42" name="cellects.display.video.movie--source--__codelineno-0-42"></a><span class="sd">    OpenCV dependencies are met.</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-43" name="cellects.display.video.movie--source--__codelineno-0-43"></a>
+<a id="cellects.display.video.movie--source--__codelineno-0-44" name="cellects.display.video.movie--source--__codelineno-0-44"></a><span class="sd">    Examples</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-45" name="cellects.display.video.movie--source--__codelineno-0-45"></a><span class="sd">    --------</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-46" name="cellects.display.video.movie--source--__codelineno-0-46"></a><span class="sd">    &gt;&gt;&gt; movie(video)</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-47" name="cellects.display.video.movie--source--__codelineno-0-47"></a><span class="sd">    Processes and displays a video with default settings.</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-48" name="cellects.display.video.movie--source--__codelineno-0-48"></a><span class="sd">    &gt;&gt;&gt; movie(video, keyboard=0)</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-49" name="cellects.display.video.movie--source--__codelineno-0-49"></a><span class="sd">    Processes and displays a video waiting for the SPACE key between frames.</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-50" name="cellects.display.video.movie--source--__codelineno-0-50"></a><span class="sd">    &gt;&gt;&gt; movie(video, increase_contrast=False)</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-51" name="cellects.display.video.movie--source--__codelineno-0-51"></a><span class="sd">    Processes and displays a video without increasing contrast.</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-52" name="cellects.display.video.movie--source--__codelineno-0-52"></a>
+<a id="cellects.display.video.movie--source--__codelineno-0-53" name="cellects.display.video.movie--source--__codelineno-0-53"></a><span class="sd">    """</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-54" name="cellects.display.video.movie--source--__codelineno-0-54"></a>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">video</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-55" name="cellects.display.video.movie--source--__codelineno-0-55"></a>        <span class="n">image</span> <span class="o">=</span> <span class="n">video</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:]</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-56" name="cellects.display.video.movie--source--__codelineno-0-56"></a>        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">image</span><span class="p">):</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-57" name="cellects.display.video.movie--source--__codelineno-0-57"></a>            <span class="k">if</span> <span class="n">increase_contrast</span><span class="p">:</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-58" name="cellects.display.video.movie--source--__codelineno-0-58"></a>                <span class="n">image</span> <span class="o">=</span> <span class="n">bracket_to_uint8_image_contrast</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-59" name="cellects.display.video.movie--source--__codelineno-0-59"></a>            <span class="n">final_img</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">resize</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="mi">500</span><span class="p">))</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-60" name="cellects.display.video.movie--source--__codelineno-0-60"></a>            <span class="n">cv2</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="s1">'Motion analysis'</span><span class="p">,</span> <span class="n">final_img</span><span class="p">)</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-61" name="cellects.display.video.movie--source--__codelineno-0-61"></a>            <span class="k">if</span> <span class="n">cv2</span><span class="o">.</span><span class="n">waitKey</span><span class="p">(</span><span class="mi">25</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mh">0xFF</span> <span class="o">==</span> <span class="nb">ord</span><span class="p">(</span><span class="s1">'q'</span><span class="p">):</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-62" name="cellects.display.video.movie--source--__codelineno-0-62"></a>                <span class="k">break</span>
+<a id="cellects.display.video.movie--source--__codelineno-0-63" name="cellects.display.video.movie--source--__codelineno-0-63"></a>    <span class="n">cv2</span><span class="o">.</span><span class="n">destroyAllWindows</span><span class="p">()</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -3330,11 +3330,118 @@ OpenCV dependencies are met.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.instant", "navigation.tabs", "navigation.sections", "navigation.top", "toc.integrate", "search.suggest", "search.highlight", "content.tabs.link", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.instant", "navigation.tabs", "navigation.sections", "navigation.top", "toc.integrate", "search.suggest", "search.highlight", "content.tabs.link", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
-  </body>
+  <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
+/* Shared by full pages and Material's instant navigation. */
+(() => {
+  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
+  if (window.mkdocsJupyterMathJax) return;
+
+  let loading;
+  let queue = Promise.resolve();
+  let previous = [];
+
+  const ready = async () => {
+    if (!loading) {
+      loading = (async () => {
+        let math = window.MathJax;
+        if (!math?.typesetPromise) {
+          const url = new URL(config.url, document.baseURI).href;
+          const existing = Array.from(document.scripts).find(script =>
+            script.src && (script.src === url || script.id === 'MathJax-script' ||
+              (/mathjax/i.test(script.src) &&
+               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
+          if (existing) {
+            if (!math?.startup?.promise) {
+              await new Promise((resolve, reject) => {
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', reject, { once: true });
+              });
+            }
+          } else {
+            // Keep site macros, delimiters and startup hooks when supplied.
+            const options = math || {};
+            window.MathJax = {
+              ...options,
+              loader: {
+                ...options.loader,
+                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
+              },
+              startup: { typeset: false, ...options.startup },
+              tex: {
+                tags: 'ams',
+                useLabelIds: true,
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                ...options.tex
+              }
+            };
+            await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = config.url;
+              script.id = 'MathJax-script';
+              script.async = true;
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+        }
+        math = window.MathJax;
+        await math.startup.promise;
+        return math;
+      })();
+    }
+    const math = await loading;
+    // A site owner can extend the v3 queue again on each navigation.
+    await math.startup.promise;
+    return math;
+  };
+
+  const unrendered = node => {
+    if (node.matches('mjx-container')) return [];
+    if (!node.querySelector('mjx-container')) return [node];
+    // In v3, scanning generated assistive MathML again produces nested output.
+    return Array.from(node.children).flatMap(unrendered);
+  };
+
+  const refresh = () => {
+    // A separate chain also serializes v3, without changing v4's startup promise.
+    queue = queue.then(async () => {
+      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
+      if (!notebooks.length && !previous.length) return;
+      if (notebooks.length === previous.length &&
+          notebooks.every((node, index) => node === previous[index])) return;
+      const math = await ready();
+      if (previous.length) {
+        math.typesetClear(previous);
+        math.texReset();
+      }
+      previous = notebooks.filter(node => node.isConnected);
+      const pending = previous.flatMap(unrendered);
+      if (pending.length) await math.typesetPromise(pending);
+    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
+    return queue;
+  };
+
+  window.mkdocsJupyterMathJax = { refresh };
+  const start = () => {
+    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
+    else refresh();
+  };
+  // Theme bundles and user-provided MathJax scripts can follow notebook content.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else start();
+})();
+
+</script>
+</body>
 </html>

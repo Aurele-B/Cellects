@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../../../static/icon-128.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -3042,7 +3042,7 @@ the binary video into a colored RGB video.</p>
       <tbody>
           <tr class="doc-section-item">
 <td><code>rgb_video</code></td>            <td>
-                  <code><span title="numpy.ndarray">ndarray</span></code>
+                  <code>ndarray</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3064,61 +3064,61 @@ The video shows the growth and coloration of the colony over time.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/cellects/simulation/colonies.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-21">21</a></span>
-<span class="normal"><a href="#__codelineno-0-22">22</a></span>
-<span class="normal"><a href="#__codelineno-0-23">23</a></span>
-<span class="normal"><a href="#__codelineno-0-24">24</a></span>
-<span class="normal"><a href="#__codelineno-0-25">25</a></span>
-<span class="normal"><a href="#__codelineno-0-26">26</a></span>
-<span class="normal"><a href="#__codelineno-0-27">27</a></span>
-<span class="normal"><a href="#__codelineno-0-28">28</a></span>
-<span class="normal"><a href="#__codelineno-0-29">29</a></span>
-<span class="normal"><a href="#__codelineno-0-30">30</a></span>
-<span class="normal"><a href="#__codelineno-0-31">31</a></span>
-<span class="normal"><a href="#__codelineno-0-32">32</a></span>
-<span class="normal"><a href="#__codelineno-0-33">33</a></span>
-<span class="normal"><a href="#__codelineno-0-34">34</a></span>
-<span class="normal"><a href="#__codelineno-0-35">35</a></span>
-<span class="normal"><a href="#__codelineno-0-36">36</a></span>
-<span class="normal"><a href="#__codelineno-0-37">37</a></span>
-<span class="normal"><a href="#__codelineno-0-38">38</a></span>
-<span class="normal"><a href="#__codelineno-0-39">39</a></span>
-<span class="normal"><a href="#__codelineno-0-40">40</a></span>
-<span class="normal"><a href="#__codelineno-0-41">41</a></span>
-<span class="normal"><a href="#__codelineno-0-42">42</a></span>
-<span class="normal"><a href="#__codelineno-0-43">43</a></span>
-<span class="normal"><a href="#__codelineno-0-44">44</a></span>
-<span class="normal"><a href="#__codelineno-0-45">45</a></span>
-<span class="normal"><a href="#__codelineno-0-46">46</a></span>
-<span class="normal"><a href="#__codelineno-0-47">47</a></span>
-<span class="normal"><a href="#__codelineno-0-48">48</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-21" name="__codelineno-0-21"></a><span class="k">def</span><span class="w"> </span><span class="nf">growing_colonies</span><span class="p">():</span>
-<a id="__codelineno-0-22" name="__codelineno-0-22"></a><span class="w">    </span><span class="sd">"""</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23"></a><span class="sd">    Generate a colony-like video by applying dilation operations and random color filling.</span>
-<a id="__codelineno-0-24" name="__codelineno-0-24"></a><span class="sd">    This function creates a binary video with randomized initial frames, dilates the</span>
-<a id="__codelineno-0-25" name="__codelineno-0-25"></a><span class="sd">    frames using a circular kernel to simulate colony growth over time, and then converts</span>
-<a id="__codelineno-0-26" name="__codelineno-0-26"></a><span class="sd">    the binary video into a colored RGB video.</span>
-<a id="__codelineno-0-27" name="__codelineno-0-27"></a>
-<a id="__codelineno-0-28" name="__codelineno-0-28"></a><span class="sd">    returns</span>
-<a id="__codelineno-0-29" name="__codelineno-0-29"></a><span class="sd">    -------</span>
-<a id="__codelineno-0-30" name="__codelineno-0-30"></a><span class="sd">    rgb_video : numpy.ndarray</span>
-<a id="__codelineno-0-31" name="__codelineno-0-31"></a><span class="sd">        A video with shape `(20, 1000, 1000, 3)` where each frame is represented in RGB format.</span>
-<a id="__codelineno-0-32" name="__codelineno-0-32"></a><span class="sd">        The video shows the growth and coloration of the colony over time.</span>
-<a id="__codelineno-0-33" name="__codelineno-0-33"></a>
-<a id="__codelineno-0-34" name="__codelineno-0-34"></a><span class="sd">    Examples</span>
-<a id="__codelineno-0-35" name="__codelineno-0-35"></a><span class="sd">    --------</span>
-<a id="__codelineno-0-36" name="__codelineno-0-36"></a><span class="sd">    &gt;&gt;&gt; colony_rgb_video = growing_colonies()</span>
-<a id="__codelineno-0-37" name="__codelineno-0-37"></a><span class="sd">    &gt;&gt;&gt; print(colony_rgb_video.shape)</span>
-<a id="__codelineno-0-38" name="__codelineno-0-38"></a><span class="sd">    (20, 1000, 1000, 3)</span>
-<a id="__codelineno-0-39" name="__codelineno-0-39"></a><span class="sd">    """</span>
-<a id="__codelineno-0-40" name="__codelineno-0-40"></a>    <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
-<a id="__codelineno-0-41" name="__codelineno-0-41"></a>    <span class="n">ellipse</span> <span class="o">=</span> <span class="n">create_ellipse</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
-<a id="__codelineno-0-42" name="__codelineno-0-42"></a>    <span class="n">binary_video</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">20</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">1000</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
-<a id="__codelineno-0-43" name="__codelineno-0-43"></a>    <span class="n">binary_video</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">900</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">900</span><span class="p">,</span> <span class="mi">20</span><span class="p">)]</span> <span class="o">=</span> <span class="mi">1</span>
-<a id="__codelineno-0-44" name="__codelineno-0-44"></a>    <span class="n">binary_video</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">dilate</span><span class="p">(</span><span class="n">binary_video</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">ellipse</span><span class="p">)</span>
-<a id="__codelineno-0-45" name="__codelineno-0-45"></a>    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">binary_video</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
-<a id="__codelineno-0-46" name="__codelineno-0-46"></a>        <span class="n">binary_video</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">dilate</span><span class="p">(</span><span class="n">binary_video</span><span class="p">[</span><span class="n">t</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">ellipse</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-<a id="__codelineno-0-47" name="__codelineno-0-47"></a>    <span class="n">rgb_video</span> <span class="o">=</span> <span class="n">colorize_mask</span><span class="p">(</span><span class="n">binary_video</span><span class="p">)</span>
-<a id="__codelineno-0-48" name="__codelineno-0-48"></a>    <span class="k">return</span> <span class="n">rgb_video</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#cellects.simulation.colonies.growing_colonies--source--__codelineno-0-21">21</a></span>
+<span class="normal"><a href="#cellects.simulation.colonies.growing_colonies--source--__codelineno-0-22">22</a></span>
+<span class="normal"><a href="#cellects.simulation.colonies.growing_colonies--source--__codelineno-0-23">23</a></span>
+<span class="normal"><a href="#cellects.simulation.colonies.growing_colonies--source--__codelineno-0-24">24</a></span>
+<span class="normal"><a href="#cellects.simulation.colonies.growing_colonies--source--__codelineno-0-25">25</a></span>
+<span class="normal"><a href="#cellects.simulation.colonies.growing_colonies--source--__codelineno-0-26">26</a></span>
+<span class="normal"><a href="#cellects.simulation.colonies.growing_colonies--source--__codelineno-0-27">27</a></span>
+<span class="normal"><a href="#cellects.simulation.colonies.growing_colonies--source--__codelineno-0-28">28</a></span>
+<span class="normal"><a href="#cellects.simulation.colonies.growing_colonies--source--__codelineno-0-29">29</a></span>
+<span class="normal"><a href="#cellects.simulation.colonies.growing_colonies--source--__codelineno-0-30">30</a></span>
+<span class="normal"><a href="#cellects.simulation.colonies.growing_colonies--source--__codelineno-0-31">31</a></span>
+<span class="normal"><a href="#cellects.simulation.colonies.growing_colonies--source--__codelineno-0-32">32</a></span>
+<span class="normal"><a href="#cellects.simulation.colonies.growing_colonies--source--__codelineno-0-33">33</a></span>
+<span class="normal"><a href="#cellects.simulation.colonies.growing_colonies--source--__codelineno-0-34">34</a></span>
+<span class="normal"><a href="#cellects.simulation.colonies.growing_colonies--source--__codelineno-0-35">35</a></span>
+<span class="normal"><a href="#cellects.simulation.colonies.growing_colonies--source--__codelineno-0-36">36</a></span>
+<span class="normal"><a href="#cellects.simulation.colonies.growing_colonies--source--__codelineno-0-37">37</a></span>
+<span class="normal"><a href="#cellects.simulation.colonies.growing_colonies--source--__codelineno-0-38">38</a></span>
+<span class="normal"><a href="#cellects.simulation.colonies.growing_colonies--source--__codelineno-0-39">39</a></span>
+<span class="normal"><a href="#cellects.simulation.colonies.growing_colonies--source--__codelineno-0-40">40</a></span>
+<span class="normal"><a href="#cellects.simulation.colonies.growing_colonies--source--__codelineno-0-41">41</a></span>
+<span class="normal"><a href="#cellects.simulation.colonies.growing_colonies--source--__codelineno-0-42">42</a></span>
+<span class="normal"><a href="#cellects.simulation.colonies.growing_colonies--source--__codelineno-0-43">43</a></span>
+<span class="normal"><a href="#cellects.simulation.colonies.growing_colonies--source--__codelineno-0-44">44</a></span>
+<span class="normal"><a href="#cellects.simulation.colonies.growing_colonies--source--__codelineno-0-45">45</a></span>
+<span class="normal"><a href="#cellects.simulation.colonies.growing_colonies--source--__codelineno-0-46">46</a></span>
+<span class="normal"><a href="#cellects.simulation.colonies.growing_colonies--source--__codelineno-0-47">47</a></span>
+<span class="normal"><a href="#cellects.simulation.colonies.growing_colonies--source--__codelineno-0-48">48</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-21" name="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-21"></a><span class="k">def</span><span class="w"> </span><span class="nf">growing_colonies</span><span class="p">():</span>
+<a id="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-22" name="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-22"></a><span class="w">    </span><span class="sd">"""</span>
+<a id="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-23" name="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-23"></a><span class="sd">    Generate a colony-like video by applying dilation operations and random color filling.</span>
+<a id="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-24" name="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-24"></a><span class="sd">    This function creates a binary video with randomized initial frames, dilates the</span>
+<a id="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-25" name="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-25"></a><span class="sd">    frames using a circular kernel to simulate colony growth over time, and then converts</span>
+<a id="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-26" name="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-26"></a><span class="sd">    the binary video into a colored RGB video.</span>
+<a id="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-27" name="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-27"></a>
+<a id="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-28" name="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-28"></a><span class="sd">    returns</span>
+<a id="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-29" name="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-29"></a><span class="sd">    -------</span>
+<a id="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-30" name="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-30"></a><span class="sd">    rgb_video : numpy.ndarray</span>
+<a id="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-31" name="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-31"></a><span class="sd">        A video with shape `(20, 1000, 1000, 3)` where each frame is represented in RGB format.</span>
+<a id="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-32" name="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-32"></a><span class="sd">        The video shows the growth and coloration of the colony over time.</span>
+<a id="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-33" name="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-33"></a>
+<a id="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-34" name="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-34"></a><span class="sd">    Examples</span>
+<a id="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-35" name="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-35"></a><span class="sd">    --------</span>
+<a id="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-36" name="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-36"></a><span class="sd">    &gt;&gt;&gt; colony_rgb_video = growing_colonies()</span>
+<a id="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-37" name="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-37"></a><span class="sd">    &gt;&gt;&gt; print(colony_rgb_video.shape)</span>
+<a id="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-38" name="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-38"></a><span class="sd">    (20, 1000, 1000, 3)</span>
+<a id="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-39" name="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-39"></a><span class="sd">    """</span>
+<a id="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-40" name="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-40"></a>    <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<a id="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-41" name="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-41"></a>    <span class="n">ellipse</span> <span class="o">=</span> <span class="n">create_ellipse</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+<a id="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-42" name="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-42"></a>    <span class="n">binary_video</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">20</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">1000</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+<a id="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-43" name="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-43"></a>    <span class="n">binary_video</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">900</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">900</span><span class="p">,</span> <span class="mi">20</span><span class="p">)]</span> <span class="o">=</span> <span class="mi">1</span>
+<a id="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-44" name="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-44"></a>    <span class="n">binary_video</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">dilate</span><span class="p">(</span><span class="n">binary_video</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">ellipse</span><span class="p">)</span>
+<a id="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-45" name="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-45"></a>    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">binary_video</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+<a id="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-46" name="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-46"></a>        <span class="n">binary_video</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">dilate</span><span class="p">(</span><span class="n">binary_video</span><span class="p">[</span><span class="n">t</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">ellipse</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<a id="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-47" name="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-47"></a>    <span class="n">rgb_video</span> <span class="o">=</span> <span class="n">colorize_mask</span><span class="p">(</span><span class="n">binary_video</span><span class="p">)</span>
+<a id="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-48" name="cellects.simulation.colonies.growing_colonies--source--__codelineno-0-48"></a>    <span class="k">return</span> <span class="n">rgb_video</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -3189,11 +3189,118 @@ The video shows the growth and coloration of the colony over time.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.instant", "navigation.tabs", "navigation.sections", "navigation.top", "toc.integrate", "search.suggest", "search.highlight", "content.tabs.link", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.instant", "navigation.tabs", "navigation.sections", "navigation.top", "toc.integrate", "search.suggest", "search.highlight", "content.tabs.link", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
-  </body>
+  <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
+/* Shared by full pages and Material's instant navigation. */
+(() => {
+  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
+  if (window.mkdocsJupyterMathJax) return;
+
+  let loading;
+  let queue = Promise.resolve();
+  let previous = [];
+
+  const ready = async () => {
+    if (!loading) {
+      loading = (async () => {
+        let math = window.MathJax;
+        if (!math?.typesetPromise) {
+          const url = new URL(config.url, document.baseURI).href;
+          const existing = Array.from(document.scripts).find(script =>
+            script.src && (script.src === url || script.id === 'MathJax-script' ||
+              (/mathjax/i.test(script.src) &&
+               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
+          if (existing) {
+            if (!math?.startup?.promise) {
+              await new Promise((resolve, reject) => {
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', reject, { once: true });
+              });
+            }
+          } else {
+            // Keep site macros, delimiters and startup hooks when supplied.
+            const options = math || {};
+            window.MathJax = {
+              ...options,
+              loader: {
+                ...options.loader,
+                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
+              },
+              startup: { typeset: false, ...options.startup },
+              tex: {
+                tags: 'ams',
+                useLabelIds: true,
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                ...options.tex
+              }
+            };
+            await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = config.url;
+              script.id = 'MathJax-script';
+              script.async = true;
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+        }
+        math = window.MathJax;
+        await math.startup.promise;
+        return math;
+      })();
+    }
+    const math = await loading;
+    // A site owner can extend the v3 queue again on each navigation.
+    await math.startup.promise;
+    return math;
+  };
+
+  const unrendered = node => {
+    if (node.matches('mjx-container')) return [];
+    if (!node.querySelector('mjx-container')) return [node];
+    // In v3, scanning generated assistive MathML again produces nested output.
+    return Array.from(node.children).flatMap(unrendered);
+  };
+
+  const refresh = () => {
+    // A separate chain also serializes v3, without changing v4's startup promise.
+    queue = queue.then(async () => {
+      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
+      if (!notebooks.length && !previous.length) return;
+      if (notebooks.length === previous.length &&
+          notebooks.every((node, index) => node === previous[index])) return;
+      const math = await ready();
+      if (previous.length) {
+        math.typesetClear(previous);
+        math.texReset();
+      }
+      previous = notebooks.filter(node => node.isConnected);
+      const pending = previous.flatMap(unrendered);
+      if (pending.length) await math.typesetPromise(pending);
+    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
+    return queue;
+  };
+
+  window.mkdocsJupyterMathJax = { refresh };
+  const start = () => {
+    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
+    else refresh();
+  };
+  // Theme bundles and user-provided MathJax scripts can follow notebook content.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else start();
+})();
+
+</script>
+</body>
 </html>

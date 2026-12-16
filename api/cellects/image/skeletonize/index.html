@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../../../static/icon-128.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -3074,7 +3074,7 @@ tie-breaker.</p>
                 <code>image</code>
             </td>
             <td>
-                  <code><span title="array_like">array_like</span></code>
+                  <code>array_like</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3182,255 +3182,255 @@ the corner score and deletion loop.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/cellects/image/skeletonize.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-193">193</a></span>
-<span class="normal"><a href="#__codelineno-0-194">194</a></span>
-<span class="normal"><a href="#__codelineno-0-195">195</a></span>
-<span class="normal"><a href="#__codelineno-0-196">196</a></span>
-<span class="normal"><a href="#__codelineno-0-197">197</a></span>
-<span class="normal"><a href="#__codelineno-0-198">198</a></span>
-<span class="normal"><a href="#__codelineno-0-199">199</a></span>
-<span class="normal"><a href="#__codelineno-0-200">200</a></span>
-<span class="normal"><a href="#__codelineno-0-201">201</a></span>
-<span class="normal"><a href="#__codelineno-0-202">202</a></span>
-<span class="normal"><a href="#__codelineno-0-203">203</a></span>
-<span class="normal"><a href="#__codelineno-0-204">204</a></span>
-<span class="normal"><a href="#__codelineno-0-205">205</a></span>
-<span class="normal"><a href="#__codelineno-0-206">206</a></span>
-<span class="normal"><a href="#__codelineno-0-207">207</a></span>
-<span class="normal"><a href="#__codelineno-0-208">208</a></span>
-<span class="normal"><a href="#__codelineno-0-209">209</a></span>
-<span class="normal"><a href="#__codelineno-0-210">210</a></span>
-<span class="normal"><a href="#__codelineno-0-211">211</a></span>
-<span class="normal"><a href="#__codelineno-0-212">212</a></span>
-<span class="normal"><a href="#__codelineno-0-213">213</a></span>
-<span class="normal"><a href="#__codelineno-0-214">214</a></span>
-<span class="normal"><a href="#__codelineno-0-215">215</a></span>
-<span class="normal"><a href="#__codelineno-0-216">216</a></span>
-<span class="normal"><a href="#__codelineno-0-217">217</a></span>
-<span class="normal"><a href="#__codelineno-0-218">218</a></span>
-<span class="normal"><a href="#__codelineno-0-219">219</a></span>
-<span class="normal"><a href="#__codelineno-0-220">220</a></span>
-<span class="normal"><a href="#__codelineno-0-221">221</a></span>
-<span class="normal"><a href="#__codelineno-0-222">222</a></span>
-<span class="normal"><a href="#__codelineno-0-223">223</a></span>
-<span class="normal"><a href="#__codelineno-0-224">224</a></span>
-<span class="normal"><a href="#__codelineno-0-225">225</a></span>
-<span class="normal"><a href="#__codelineno-0-226">226</a></span>
-<span class="normal"><a href="#__codelineno-0-227">227</a></span>
-<span class="normal"><a href="#__codelineno-0-228">228</a></span>
-<span class="normal"><a href="#__codelineno-0-229">229</a></span>
-<span class="normal"><a href="#__codelineno-0-230">230</a></span>
-<span class="normal"><a href="#__codelineno-0-231">231</a></span>
-<span class="normal"><a href="#__codelineno-0-232">232</a></span>
-<span class="normal"><a href="#__codelineno-0-233">233</a></span>
-<span class="normal"><a href="#__codelineno-0-234">234</a></span>
-<span class="normal"><a href="#__codelineno-0-235">235</a></span>
-<span class="normal"><a href="#__codelineno-0-236">236</a></span>
-<span class="normal"><a href="#__codelineno-0-237">237</a></span>
-<span class="normal"><a href="#__codelineno-0-238">238</a></span>
-<span class="normal"><a href="#__codelineno-0-239">239</a></span>
-<span class="normal"><a href="#__codelineno-0-240">240</a></span>
-<span class="normal"><a href="#__codelineno-0-241">241</a></span>
-<span class="normal"><a href="#__codelineno-0-242">242</a></span>
-<span class="normal"><a href="#__codelineno-0-243">243</a></span>
-<span class="normal"><a href="#__codelineno-0-244">244</a></span>
-<span class="normal"><a href="#__codelineno-0-245">245</a></span>
-<span class="normal"><a href="#__codelineno-0-246">246</a></span>
-<span class="normal"><a href="#__codelineno-0-247">247</a></span>
-<span class="normal"><a href="#__codelineno-0-248">248</a></span>
-<span class="normal"><a href="#__codelineno-0-249">249</a></span>
-<span class="normal"><a href="#__codelineno-0-250">250</a></span>
-<span class="normal"><a href="#__codelineno-0-251">251</a></span>
-<span class="normal"><a href="#__codelineno-0-252">252</a></span>
-<span class="normal"><a href="#__codelineno-0-253">253</a></span>
-<span class="normal"><a href="#__codelineno-0-254">254</a></span>
-<span class="normal"><a href="#__codelineno-0-255">255</a></span>
-<span class="normal"><a href="#__codelineno-0-256">256</a></span>
-<span class="normal"><a href="#__codelineno-0-257">257</a></span>
-<span class="normal"><a href="#__codelineno-0-258">258</a></span>
-<span class="normal"><a href="#__codelineno-0-259">259</a></span>
-<span class="normal"><a href="#__codelineno-0-260">260</a></span>
-<span class="normal"><a href="#__codelineno-0-261">261</a></span>
-<span class="normal"><a href="#__codelineno-0-262">262</a></span>
-<span class="normal"><a href="#__codelineno-0-263">263</a></span>
-<span class="normal"><a href="#__codelineno-0-264">264</a></span>
-<span class="normal"><a href="#__codelineno-0-265">265</a></span>
-<span class="normal"><a href="#__codelineno-0-266">266</a></span>
-<span class="normal"><a href="#__codelineno-0-267">267</a></span>
-<span class="normal"><a href="#__codelineno-0-268">268</a></span>
-<span class="normal"><a href="#__codelineno-0-269">269</a></span>
-<span class="normal"><a href="#__codelineno-0-270">270</a></span>
-<span class="normal"><a href="#__codelineno-0-271">271</a></span>
-<span class="normal"><a href="#__codelineno-0-272">272</a></span>
-<span class="normal"><a href="#__codelineno-0-273">273</a></span>
-<span class="normal"><a href="#__codelineno-0-274">274</a></span>
-<span class="normal"><a href="#__codelineno-0-275">275</a></span>
-<span class="normal"><a href="#__codelineno-0-276">276</a></span>
-<span class="normal"><a href="#__codelineno-0-277">277</a></span>
-<span class="normal"><a href="#__codelineno-0-278">278</a></span>
-<span class="normal"><a href="#__codelineno-0-279">279</a></span>
-<span class="normal"><a href="#__codelineno-0-280">280</a></span>
-<span class="normal"><a href="#__codelineno-0-281">281</a></span>
-<span class="normal"><a href="#__codelineno-0-282">282</a></span>
-<span class="normal"><a href="#__codelineno-0-283">283</a></span>
-<span class="normal"><a href="#__codelineno-0-284">284</a></span>
-<span class="normal"><a href="#__codelineno-0-285">285</a></span>
-<span class="normal"><a href="#__codelineno-0-286">286</a></span>
-<span class="normal"><a href="#__codelineno-0-287">287</a></span>
-<span class="normal"><a href="#__codelineno-0-288">288</a></span>
-<span class="normal"><a href="#__codelineno-0-289">289</a></span>
-<span class="normal"><a href="#__codelineno-0-290">290</a></span>
-<span class="normal"><a href="#__codelineno-0-291">291</a></span>
-<span class="normal"><a href="#__codelineno-0-292">292</a></span>
-<span class="normal"><a href="#__codelineno-0-293">293</a></span>
-<span class="normal"><a href="#__codelineno-0-294">294</a></span>
-<span class="normal"><a href="#__codelineno-0-295">295</a></span>
-<span class="normal"><a href="#__codelineno-0-296">296</a></span>
-<span class="normal"><a href="#__codelineno-0-297">297</a></span>
-<span class="normal"><a href="#__codelineno-0-298">298</a></span>
-<span class="normal"><a href="#__codelineno-0-299">299</a></span>
-<span class="normal"><a href="#__codelineno-0-300">300</a></span>
-<span class="normal"><a href="#__codelineno-0-301">301</a></span>
-<span class="normal"><a href="#__codelineno-0-302">302</a></span>
-<span class="normal"><a href="#__codelineno-0-303">303</a></span>
-<span class="normal"><a href="#__codelineno-0-304">304</a></span>
-<span class="normal"><a href="#__codelineno-0-305">305</a></span>
-<span class="normal"><a href="#__codelineno-0-306">306</a></span>
-<span class="normal"><a href="#__codelineno-0-307">307</a></span>
-<span class="normal"><a href="#__codelineno-0-308">308</a></span>
-<span class="normal"><a href="#__codelineno-0-309">309</a></span>
-<span class="normal"><a href="#__codelineno-0-310">310</a></span>
-<span class="normal"><a href="#__codelineno-0-311">311</a></span>
-<span class="normal"><a href="#__codelineno-0-312">312</a></span>
-<span class="normal"><a href="#__codelineno-0-313">313</a></span>
-<span class="normal"><a href="#__codelineno-0-314">314</a></span>
-<span class="normal"><a href="#__codelineno-0-315">315</a></span>
-<span class="normal"><a href="#__codelineno-0-316">316</a></span>
-<span class="normal"><a href="#__codelineno-0-317">317</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-193" name="__codelineno-0-193"></a><span class="k">def</span><span class="w"> </span><span class="nf">medial_axis</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">return_distance</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<a id="__codelineno-0-194" name="__codelineno-0-194"></a><span class="w">    </span><span class="sd">"""</span>
-<a id="__codelineno-0-195" name="__codelineno-0-195"></a><span class="sd">    Summary</span>
-<a id="__codelineno-0-196" name="__codelineno-0-196"></a><span class="sd">    -------</span>
-<a id="__codelineno-0-197" name="__codelineno-0-197"></a><span class="sd">    Compute the 2-D medial axis of a binary image.</span>
-<a id="__codelineno-0-198" name="__codelineno-0-198"></a>
-<a id="__codelineno-0-199" name="__codelineno-0-199"></a><span class="sd">    Extended Description</span>
-<a id="__codelineno-0-200" name="__codelineno-0-200"></a><span class="sd">    --------------------</span>
-<a id="__codelineno-0-201" name="__codelineno-0-201"></a><span class="sd">    The medial axis is obtained by deleting foreground pixels whose removal</span>
-<a id="__codelineno-0-202" name="__codelineno-0-202"></a><span class="sd">    does not change local connectivity and whose 3x3 neighborhood contains</span>
-<a id="__codelineno-0-203" name="__codelineno-0-203"></a><span class="sd">    at least three foreground pixels. Pixels are visited in order of</span>
-<a id="__codelineno-0-204" name="__codelineno-0-204"></a><span class="sd">    increasing distance to background, then cornerness, then a fixed random</span>
-<a id="__codelineno-0-205" name="__codelineno-0-205"></a><span class="sd">    tie-breaker.</span>
-<a id="__codelineno-0-206" name="__codelineno-0-206"></a>
-<a id="__codelineno-0-207" name="__codelineno-0-207"></a><span class="sd">    Parameters</span>
-<a id="__codelineno-0-208" name="__codelineno-0-208"></a><span class="sd">    ----------</span>
-<a id="__codelineno-0-209" name="__codelineno-0-209"></a><span class="sd">    image : array_like</span>
-<a id="__codelineno-0-210" name="__codelineno-0-210"></a><span class="sd">        2-D binary image. Nonzero values are foreground.</span>
-<a id="__codelineno-0-211" name="__codelineno-0-211"></a><span class="sd">    return_distance : bool</span>
-<a id="__codelineno-0-212" name="__codelineno-0-212"></a><span class="sd">        If ``True``, also return the Euclidean distance transform.</span>
-<a id="__codelineno-0-213" name="__codelineno-0-213"></a><span class="sd">        The default is ``False``.</span>
-<a id="__codelineno-0-214" name="__codelineno-0-214"></a>
-<a id="__codelineno-0-215" name="__codelineno-0-215"></a><span class="sd">    Returns</span>
-<a id="__codelineno-0-216" name="__codelineno-0-216"></a><span class="sd">    -------</span>
-<a id="__codelineno-0-217" name="__codelineno-0-217"></a><span class="sd">    skeleton : ndarray of bool</span>
-<a id="__codelineno-0-218" name="__codelineno-0-218"></a><span class="sd">        Medial axis with the same shape as `image`.</span>
-<a id="__codelineno-0-219" name="__codelineno-0-219"></a><span class="sd">    distance : ndarray of float64</span>
-<a id="__codelineno-0-220" name="__codelineno-0-220"></a><span class="sd">        Euclidean distance transform of `image`. This object is returned</span>
-<a id="__codelineno-0-221" name="__codelineno-0-221"></a><span class="sd">        only when `return_distance` is ``True``. When `return_distance`</span>
-<a id="__codelineno-0-222" name="__codelineno-0-222"></a><span class="sd">        is ``False``, only `skeleton` is returned.</span>
-<a id="__codelineno-0-223" name="__codelineno-0-223"></a>
-<a id="__codelineno-0-224" name="__codelineno-0-224"></a><span class="sd">    Raises</span>
-<a id="__codelineno-0-225" name="__codelineno-0-225"></a><span class="sd">    ------</span>
-<a id="__codelineno-0-226" name="__codelineno-0-226"></a><span class="sd">    ValueError</span>
-<a id="__codelineno-0-227" name="__codelineno-0-227"></a><span class="sd">        If `image` is not a 2-D array.</span>
-<a id="__codelineno-0-228" name="__codelineno-0-228"></a>
-<a id="__codelineno-0-229" name="__codelineno-0-229"></a><span class="sd">    Notes</span>
-<a id="__codelineno-0-230" name="__codelineno-0-230"></a><span class="sd">    -----</span>
-<a id="__codelineno-0-231" name="__codelineno-0-231"></a><span class="sd">    This implementation targets scikit-image 0.26.0 with ``mask=None``</span>
-<a id="__codelineno-0-232" name="__codelineno-0-232"></a><span class="sd">    and ``rng=0``. The random tie-breaker is deterministic because the</span>
-<a id="__codelineno-0-233" name="__codelineno-0-233"></a><span class="sd">    random generator is seeded with 0. Numba-compiled helpers are used for</span>
-<a id="__codelineno-0-234" name="__codelineno-0-234"></a><span class="sd">    the corner score and deletion loop.</span>
-<a id="__codelineno-0-235" name="__codelineno-0-235"></a>
-<a id="__codelineno-0-236" name="__codelineno-0-236"></a><span class="sd">    Examples</span>
-<a id="__codelineno-0-237" name="__codelineno-0-237"></a><span class="sd">    --------</span>
-<a id="__codelineno-0-238" name="__codelineno-0-238"></a><span class="sd">    &gt;&gt;&gt; skeleton, distance = medial_axis(image, return_distance=True)</span>
-<a id="__codelineno-0-239" name="__codelineno-0-239"></a><span class="sd">    &gt;&gt;&gt; skeleton = medial_axis(image)</span>
-<a id="__codelineno-0-240" name="__codelineno-0-240"></a><span class="sd">    &gt;&gt;&gt; print(skeleton.shape)</span>
-<a id="__codelineno-0-241" name="__codelineno-0-241"></a><span class="sd">    # (3, 5)</span>
-<a id="__codelineno-0-242" name="__codelineno-0-242"></a><span class="sd">    """</span>
-<a id="__codelineno-0-243" name="__codelineno-0-243"></a>    <span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
-<a id="__codelineno-0-244" name="__codelineno-0-244"></a>
-<a id="__codelineno-0-245" name="__codelineno-0-245"></a>    <span class="k">if</span> <span class="n">image</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
-<a id="__codelineno-0-246" name="__codelineno-0-246"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"image must be a 2-D array"</span><span class="p">)</span>
-<a id="__codelineno-0-247" name="__codelineno-0-247"></a>
-<a id="__codelineno-0-248" name="__codelineno-0-248"></a>    <span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span>
-<a id="__codelineno-0-249" name="__codelineno-0-249"></a>        <span class="n">image</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<a id="__codelineno-0-250" name="__codelineno-0-250"></a>    <span class="p">)</span>
-<a id="__codelineno-0-251" name="__codelineno-0-251"></a>
-<a id="__codelineno-0-252" name="__codelineno-0-252"></a>    <span class="n">distance_full</span> <span class="o">=</span> <span class="n">distance_transform_edt</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
-<a id="__codelineno-0-253" name="__codelineno-0-253"></a>
-<a id="__codelineno-0-254" name="__codelineno-0-254"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">image</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
-<a id="__codelineno-0-255" name="__codelineno-0-255"></a>        <span class="n">result</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
-<a id="__codelineno-0-256" name="__codelineno-0-256"></a>
-<a id="__codelineno-0-257" name="__codelineno-0-257"></a>        <span class="k">if</span> <span class="n">return_distance</span><span class="p">:</span>
-<a id="__codelineno-0-258" name="__codelineno-0-258"></a>            <span class="k">return</span> <span class="n">result</span><span class="p">,</span> <span class="n">distance_full</span>
-<a id="__codelineno-0-259" name="__codelineno-0-259"></a>
-<a id="__codelineno-0-260" name="__codelineno-0-260"></a>        <span class="k">return</span> <span class="n">result</span>
-<a id="__codelineno-0-261" name="__codelineno-0-261"></a>
-<a id="__codelineno-0-262" name="__codelineno-0-262"></a>    <span class="n">corner_score</span> <span class="o">=</span> <span class="n">_ma_corner_score</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
-<a id="__codelineno-0-263" name="__codelineno-0-263"></a>
-<a id="__codelineno-0-264" name="__codelineno-0-264"></a>    <span class="n">ii</span><span class="p">,</span> <span class="n">jj</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nonzero</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
-<a id="__codelineno-0-265" name="__codelineno-0-265"></a>
-<a id="__codelineno-0-266" name="__codelineno-0-266"></a>    <span class="n">ii</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">ii</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">intp</span><span class="p">)</span>
-<a id="__codelineno-0-267" name="__codelineno-0-267"></a>    <span class="n">jj</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">jj</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">intp</span><span class="p">)</span>
-<a id="__codelineno-0-268" name="__codelineno-0-268"></a>
-<a id="__codelineno-0-269" name="__codelineno-0-269"></a>    <span class="n">distance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span>
-<a id="__codelineno-0-270" name="__codelineno-0-270"></a>        <span class="n">distance_full</span><span class="p">[</span><span class="n">image</span><span class="p">],</span>
-<a id="__codelineno-0-271" name="__codelineno-0-271"></a>        <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">,</span>
-<a id="__codelineno-0-272" name="__codelineno-0-272"></a>    <span class="p">)</span>
-<a id="__codelineno-0-273" name="__codelineno-0-273"></a>
-<a id="__codelineno-0-274" name="__codelineno-0-274"></a>    <span class="n">n</span> <span class="o">=</span> <span class="n">ii</span><span class="o">.</span><span class="n">size</span>
-<a id="__codelineno-0-275" name="__codelineno-0-275"></a>
-<a id="__codelineno-0-276" name="__codelineno-0-276"></a>    <span class="c1"># Fixed compatibility target: rng=0.</span>
-<a id="__codelineno-0-277" name="__codelineno-0-277"></a>    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-<a id="__codelineno-0-278" name="__codelineno-0-278"></a>
-<a id="__codelineno-0-279" name="__codelineno-0-279"></a>    <span class="n">tiebreaker</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span>
-<a id="__codelineno-0-280" name="__codelineno-0-280"></a>        <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
-<a id="__codelineno-0-281" name="__codelineno-0-281"></a>    <span class="p">)</span>
-<a id="__codelineno-0-282" name="__codelineno-0-282"></a>
-<a id="__codelineno-0-283" name="__codelineno-0-283"></a>    <span class="c1"># Primary: distance</span>
-<a id="__codelineno-0-284" name="__codelineno-0-284"></a>    <span class="c1"># Secondary: cornerness</span>
-<a id="__codelineno-0-285" name="__codelineno-0-285"></a>    <span class="c1"># Tertiary: random tiebreaker</span>
-<a id="__codelineno-0-286" name="__codelineno-0-286"></a>    <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">lexsort</span><span class="p">(</span>
-<a id="__codelineno-0-287" name="__codelineno-0-287"></a>        <span class="p">(</span>
-<a id="__codelineno-0-288" name="__codelineno-0-288"></a>            <span class="n">tiebreaker</span><span class="p">,</span>
-<a id="__codelineno-0-289" name="__codelineno-0-289"></a>            <span class="n">corner_score</span><span class="p">[</span><span class="n">image</span><span class="p">],</span>
-<a id="__codelineno-0-290" name="__codelineno-0-290"></a>            <span class="n">distance</span><span class="p">,</span>
-<a id="__codelineno-0-291" name="__codelineno-0-291"></a>        <span class="p">)</span>
-<a id="__codelineno-0-292" name="__codelineno-0-292"></a>    <span class="p">)</span>
-<a id="__codelineno-0-293" name="__codelineno-0-293"></a>
-<a id="__codelineno-0-294" name="__codelineno-0-294"></a>    <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span>
-<a id="__codelineno-0-295" name="__codelineno-0-295"></a>        <span class="n">order</span><span class="p">,</span>
-<a id="__codelineno-0-296" name="__codelineno-0-296"></a>        <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">intp</span><span class="p">,</span>
-<a id="__codelineno-0-297" name="__codelineno-0-297"></a>    <span class="p">)</span>
-<a id="__codelineno-0-298" name="__codelineno-0-298"></a>
-<a id="__codelineno-0-299" name="__codelineno-0-299"></a>    <span class="n">result</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span>
-<a id="__codelineno-0-300" name="__codelineno-0-300"></a>        <span class="n">image</span><span class="p">,</span>
-<a id="__codelineno-0-301" name="__codelineno-0-301"></a>        <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">,</span>
-<a id="__codelineno-0-302" name="__codelineno-0-302"></a>    <span class="p">)</span>
-<a id="__codelineno-0-303" name="__codelineno-0-303"></a>
-<a id="__codelineno-0-304" name="__codelineno-0-304"></a>    <span class="n">_ma_skeletonize_loop</span><span class="p">(</span>
-<a id="__codelineno-0-305" name="__codelineno-0-305"></a>        <span class="n">result</span><span class="p">,</span>
-<a id="__codelineno-0-306" name="__codelineno-0-306"></a>        <span class="n">ii</span><span class="p">,</span>
-<a id="__codelineno-0-307" name="__codelineno-0-307"></a>        <span class="n">jj</span><span class="p">,</span>
-<a id="__codelineno-0-308" name="__codelineno-0-308"></a>        <span class="n">order</span><span class="p">,</span>
-<a id="__codelineno-0-309" name="__codelineno-0-309"></a>        <span class="n">_MEDIAL_AXIS_TABLE</span><span class="p">,</span>
-<a id="__codelineno-0-310" name="__codelineno-0-310"></a>    <span class="p">)</span>
-<a id="__codelineno-0-311" name="__codelineno-0-311"></a>
-<a id="__codelineno-0-312" name="__codelineno-0-312"></a>    <span class="n">result</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">)</span>
-<a id="__codelineno-0-313" name="__codelineno-0-313"></a>
-<a id="__codelineno-0-314" name="__codelineno-0-314"></a>    <span class="k">if</span> <span class="n">return_distance</span><span class="p">:</span>
-<a id="__codelineno-0-315" name="__codelineno-0-315"></a>        <span class="k">return</span> <span class="n">result</span><span class="p">,</span> <span class="n">distance_full</span>
-<a id="__codelineno-0-316" name="__codelineno-0-316"></a>
-<a id="__codelineno-0-317" name="__codelineno-0-317"></a>    <span class="k">return</span> <span class="n">result</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-193">193</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-194">194</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-195">195</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-196">196</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-197">197</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-198">198</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-199">199</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-200">200</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-201">201</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-202">202</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-203">203</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-204">204</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-205">205</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-206">206</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-207">207</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-208">208</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-209">209</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-210">210</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-211">211</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-212">212</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-213">213</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-214">214</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-215">215</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-216">216</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-217">217</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-218">218</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-219">219</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-220">220</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-221">221</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-222">222</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-223">223</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-224">224</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-225">225</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-226">226</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-227">227</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-228">228</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-229">229</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-230">230</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-231">231</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-232">232</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-233">233</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-234">234</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-235">235</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-236">236</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-237">237</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-238">238</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-239">239</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-240">240</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-241">241</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-242">242</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-243">243</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-244">244</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-245">245</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-246">246</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-247">247</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-248">248</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-249">249</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-250">250</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-251">251</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-252">252</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-253">253</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-254">254</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-255">255</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-256">256</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-257">257</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-258">258</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-259">259</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-260">260</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-261">261</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-262">262</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-263">263</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-264">264</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-265">265</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-266">266</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-267">267</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-268">268</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-269">269</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-270">270</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-271">271</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-272">272</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-273">273</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-274">274</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-275">275</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-276">276</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-277">277</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-278">278</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-279">279</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-280">280</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-281">281</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-282">282</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-283">283</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-284">284</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-285">285</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-286">286</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-287">287</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-288">288</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-289">289</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-290">290</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-291">291</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-292">292</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-293">293</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-294">294</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-295">295</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-296">296</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-297">297</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-298">298</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-299">299</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-300">300</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-301">301</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-302">302</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-303">303</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-304">304</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-305">305</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-306">306</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-307">307</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-308">308</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-309">309</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-310">310</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-311">311</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-312">312</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-313">313</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-314">314</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-315">315</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-316">316</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.medial_axis--source--__codelineno-0-317">317</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-193" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-193"></a><span class="k">def</span><span class="w"> </span><span class="nf">medial_axis</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">return_distance</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-194" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-194"></a><span class="w">    </span><span class="sd">"""</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-195" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-195"></a><span class="sd">    Summary</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-196" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-196"></a><span class="sd">    -------</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-197" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-197"></a><span class="sd">    Compute the 2-D medial axis of a binary image.</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-198" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-198"></a>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-199" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-199"></a><span class="sd">    Extended Description</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-200" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-200"></a><span class="sd">    --------------------</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-201" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-201"></a><span class="sd">    The medial axis is obtained by deleting foreground pixels whose removal</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-202" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-202"></a><span class="sd">    does not change local connectivity and whose 3x3 neighborhood contains</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-203" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-203"></a><span class="sd">    at least three foreground pixels. Pixels are visited in order of</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-204" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-204"></a><span class="sd">    increasing distance to background, then cornerness, then a fixed random</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-205" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-205"></a><span class="sd">    tie-breaker.</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-206" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-206"></a>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-207" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-207"></a><span class="sd">    Parameters</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-208" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-208"></a><span class="sd">    ----------</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-209" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-209"></a><span class="sd">    image : array_like</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-210" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-210"></a><span class="sd">        2-D binary image. Nonzero values are foreground.</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-211" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-211"></a><span class="sd">    return_distance : bool</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-212" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-212"></a><span class="sd">        If ``True``, also return the Euclidean distance transform.</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-213" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-213"></a><span class="sd">        The default is ``False``.</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-214" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-214"></a>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-215" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-215"></a><span class="sd">    Returns</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-216" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-216"></a><span class="sd">    -------</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-217" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-217"></a><span class="sd">    skeleton : ndarray of bool</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-218" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-218"></a><span class="sd">        Medial axis with the same shape as `image`.</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-219" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-219"></a><span class="sd">    distance : ndarray of float64</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-220" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-220"></a><span class="sd">        Euclidean distance transform of `image`. This object is returned</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-221" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-221"></a><span class="sd">        only when `return_distance` is ``True``. When `return_distance`</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-222" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-222"></a><span class="sd">        is ``False``, only `skeleton` is returned.</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-223" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-223"></a>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-224" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-224"></a><span class="sd">    Raises</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-225" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-225"></a><span class="sd">    ------</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-226" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-226"></a><span class="sd">    ValueError</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-227" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-227"></a><span class="sd">        If `image` is not a 2-D array.</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-228" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-228"></a>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-229" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-229"></a><span class="sd">    Notes</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-230" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-230"></a><span class="sd">    -----</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-231" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-231"></a><span class="sd">    This implementation targets scikit-image 0.26.0 with ``mask=None``</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-232" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-232"></a><span class="sd">    and ``rng=0``. The random tie-breaker is deterministic because the</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-233" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-233"></a><span class="sd">    random generator is seeded with 0. Numba-compiled helpers are used for</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-234" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-234"></a><span class="sd">    the corner score and deletion loop.</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-235" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-235"></a>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-236" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-236"></a><span class="sd">    Examples</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-237" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-237"></a><span class="sd">    --------</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-238" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-238"></a><span class="sd">    &gt;&gt;&gt; skeleton, distance = medial_axis(image, return_distance=True)</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-239" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-239"></a><span class="sd">    &gt;&gt;&gt; skeleton = medial_axis(image)</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-240" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-240"></a><span class="sd">    &gt;&gt;&gt; print(skeleton.shape)</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-241" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-241"></a><span class="sd">    # (3, 5)</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-242" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-242"></a><span class="sd">    """</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-243" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-243"></a>    <span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-244" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-244"></a>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-245" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-245"></a>    <span class="k">if</span> <span class="n">image</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-246" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-246"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"image must be a 2-D array"</span><span class="p">)</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-247" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-247"></a>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-248" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-248"></a>    <span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-249" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-249"></a>        <span class="n">image</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-250" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-250"></a>    <span class="p">)</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-251" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-251"></a>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-252" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-252"></a>    <span class="n">distance_full</span> <span class="o">=</span> <span class="n">distance_transform_edt</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-253" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-253"></a>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-254" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-254"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">image</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-255" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-255"></a>        <span class="n">result</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-256" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-256"></a>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-257" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-257"></a>        <span class="k">if</span> <span class="n">return_distance</span><span class="p">:</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-258" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-258"></a>            <span class="k">return</span> <span class="n">result</span><span class="p">,</span> <span class="n">distance_full</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-259" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-259"></a>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-260" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-260"></a>        <span class="k">return</span> <span class="n">result</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-261" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-261"></a>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-262" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-262"></a>    <span class="n">corner_score</span> <span class="o">=</span> <span class="n">_ma_corner_score</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-263" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-263"></a>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-264" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-264"></a>    <span class="n">ii</span><span class="p">,</span> <span class="n">jj</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nonzero</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-265" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-265"></a>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-266" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-266"></a>    <span class="n">ii</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">ii</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">intp</span><span class="p">)</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-267" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-267"></a>    <span class="n">jj</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">jj</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">intp</span><span class="p">)</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-268" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-268"></a>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-269" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-269"></a>    <span class="n">distance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-270" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-270"></a>        <span class="n">distance_full</span><span class="p">[</span><span class="n">image</span><span class="p">],</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-271" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-271"></a>        <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">,</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-272" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-272"></a>    <span class="p">)</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-273" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-273"></a>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-274" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-274"></a>    <span class="n">n</span> <span class="o">=</span> <span class="n">ii</span><span class="o">.</span><span class="n">size</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-275" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-275"></a>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-276" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-276"></a>    <span class="c1"># Fixed compatibility target: rng=0.</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-277" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-277"></a>    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-278" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-278"></a>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-279" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-279"></a>    <span class="n">tiebreaker</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-280" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-280"></a>        <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-281" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-281"></a>    <span class="p">)</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-282" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-282"></a>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-283" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-283"></a>    <span class="c1"># Primary: distance</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-284" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-284"></a>    <span class="c1"># Secondary: cornerness</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-285" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-285"></a>    <span class="c1"># Tertiary: random tiebreaker</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-286" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-286"></a>    <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">lexsort</span><span class="p">(</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-287" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-287"></a>        <span class="p">(</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-288" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-288"></a>            <span class="n">tiebreaker</span><span class="p">,</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-289" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-289"></a>            <span class="n">corner_score</span><span class="p">[</span><span class="n">image</span><span class="p">],</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-290" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-290"></a>            <span class="n">distance</span><span class="p">,</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-291" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-291"></a>        <span class="p">)</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-292" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-292"></a>    <span class="p">)</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-293" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-293"></a>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-294" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-294"></a>    <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-295" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-295"></a>        <span class="n">order</span><span class="p">,</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-296" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-296"></a>        <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">intp</span><span class="p">,</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-297" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-297"></a>    <span class="p">)</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-298" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-298"></a>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-299" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-299"></a>    <span class="n">result</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-300" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-300"></a>        <span class="n">image</span><span class="p">,</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-301" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-301"></a>        <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">,</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-302" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-302"></a>    <span class="p">)</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-303" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-303"></a>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-304" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-304"></a>    <span class="n">_ma_skeletonize_loop</span><span class="p">(</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-305" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-305"></a>        <span class="n">result</span><span class="p">,</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-306" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-306"></a>        <span class="n">ii</span><span class="p">,</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-307" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-307"></a>        <span class="n">jj</span><span class="p">,</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-308" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-308"></a>        <span class="n">order</span><span class="p">,</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-309" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-309"></a>        <span class="n">_MEDIAL_AXIS_TABLE</span><span class="p">,</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-310" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-310"></a>    <span class="p">)</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-311" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-311"></a>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-312" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-312"></a>    <span class="n">result</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">)</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-313" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-313"></a>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-314" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-314"></a>    <span class="k">if</span> <span class="n">return_distance</span><span class="p">:</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-315" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-315"></a>        <span class="k">return</span> <span class="n">result</span><span class="p">,</span> <span class="n">distance_full</span>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-316" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-316"></a>
+<a id="cellects.image.skeletonize.medial_axis--source--__codelineno-0-317" name="cellects.image.skeletonize.medial_axis--source--__codelineno-0-317"></a>    <span class="k">return</span> <span class="n">result</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -3478,7 +3478,7 @@ and the padding is removed before the result is returned.</p>
                 <code>image</code>
             </td>
             <td>
-                  <code><span title="array_like">array_like</span></code>
+                  <code>array_like</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3564,181 +3564,181 @@ invariance tests, and N(v)-labeling simple-point tests.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/cellects/image/skeletonize.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-985"> 985</a></span>
-<span class="normal"><a href="#__codelineno-0-986"> 986</a></span>
-<span class="normal"><a href="#__codelineno-0-987"> 987</a></span>
-<span class="normal"><a href="#__codelineno-0-988"> 988</a></span>
-<span class="normal"><a href="#__codelineno-0-989"> 989</a></span>
-<span class="normal"><a href="#__codelineno-0-990"> 990</a></span>
-<span class="normal"><a href="#__codelineno-0-991"> 991</a></span>
-<span class="normal"><a href="#__codelineno-0-992"> 992</a></span>
-<span class="normal"><a href="#__codelineno-0-993"> 993</a></span>
-<span class="normal"><a href="#__codelineno-0-994"> 994</a></span>
-<span class="normal"><a href="#__codelineno-0-995"> 995</a></span>
-<span class="normal"><a href="#__codelineno-0-996"> 996</a></span>
-<span class="normal"><a href="#__codelineno-0-997"> 997</a></span>
-<span class="normal"><a href="#__codelineno-0-998"> 998</a></span>
-<span class="normal"><a href="#__codelineno-0-999"> 999</a></span>
-<span class="normal"><a href="#__codelineno-0-1000">1000</a></span>
-<span class="normal"><a href="#__codelineno-0-1001">1001</a></span>
-<span class="normal"><a href="#__codelineno-0-1002">1002</a></span>
-<span class="normal"><a href="#__codelineno-0-1003">1003</a></span>
-<span class="normal"><a href="#__codelineno-0-1004">1004</a></span>
-<span class="normal"><a href="#__codelineno-0-1005">1005</a></span>
-<span class="normal"><a href="#__codelineno-0-1006">1006</a></span>
-<span class="normal"><a href="#__codelineno-0-1007">1007</a></span>
-<span class="normal"><a href="#__codelineno-0-1008">1008</a></span>
-<span class="normal"><a href="#__codelineno-0-1009">1009</a></span>
-<span class="normal"><a href="#__codelineno-0-1010">1010</a></span>
-<span class="normal"><a href="#__codelineno-0-1011">1011</a></span>
-<span class="normal"><a href="#__codelineno-0-1012">1012</a></span>
-<span class="normal"><a href="#__codelineno-0-1013">1013</a></span>
-<span class="normal"><a href="#__codelineno-0-1014">1014</a></span>
-<span class="normal"><a href="#__codelineno-0-1015">1015</a></span>
-<span class="normal"><a href="#__codelineno-0-1016">1016</a></span>
-<span class="normal"><a href="#__codelineno-0-1017">1017</a></span>
-<span class="normal"><a href="#__codelineno-0-1018">1018</a></span>
-<span class="normal"><a href="#__codelineno-0-1019">1019</a></span>
-<span class="normal"><a href="#__codelineno-0-1020">1020</a></span>
-<span class="normal"><a href="#__codelineno-0-1021">1021</a></span>
-<span class="normal"><a href="#__codelineno-0-1022">1022</a></span>
-<span class="normal"><a href="#__codelineno-0-1023">1023</a></span>
-<span class="normal"><a href="#__codelineno-0-1024">1024</a></span>
-<span class="normal"><a href="#__codelineno-0-1025">1025</a></span>
-<span class="normal"><a href="#__codelineno-0-1026">1026</a></span>
-<span class="normal"><a href="#__codelineno-0-1027">1027</a></span>
-<span class="normal"><a href="#__codelineno-0-1028">1028</a></span>
-<span class="normal"><a href="#__codelineno-0-1029">1029</a></span>
-<span class="normal"><a href="#__codelineno-0-1030">1030</a></span>
-<span class="normal"><a href="#__codelineno-0-1031">1031</a></span>
-<span class="normal"><a href="#__codelineno-0-1032">1032</a></span>
-<span class="normal"><a href="#__codelineno-0-1033">1033</a></span>
-<span class="normal"><a href="#__codelineno-0-1034">1034</a></span>
-<span class="normal"><a href="#__codelineno-0-1035">1035</a></span>
-<span class="normal"><a href="#__codelineno-0-1036">1036</a></span>
-<span class="normal"><a href="#__codelineno-0-1037">1037</a></span>
-<span class="normal"><a href="#__codelineno-0-1038">1038</a></span>
-<span class="normal"><a href="#__codelineno-0-1039">1039</a></span>
-<span class="normal"><a href="#__codelineno-0-1040">1040</a></span>
-<span class="normal"><a href="#__codelineno-0-1041">1041</a></span>
-<span class="normal"><a href="#__codelineno-0-1042">1042</a></span>
-<span class="normal"><a href="#__codelineno-0-1043">1043</a></span>
-<span class="normal"><a href="#__codelineno-0-1044">1044</a></span>
-<span class="normal"><a href="#__codelineno-0-1045">1045</a></span>
-<span class="normal"><a href="#__codelineno-0-1046">1046</a></span>
-<span class="normal"><a href="#__codelineno-0-1047">1047</a></span>
-<span class="normal"><a href="#__codelineno-0-1048">1048</a></span>
-<span class="normal"><a href="#__codelineno-0-1049">1049</a></span>
-<span class="normal"><a href="#__codelineno-0-1050">1050</a></span>
-<span class="normal"><a href="#__codelineno-0-1051">1051</a></span>
-<span class="normal"><a href="#__codelineno-0-1052">1052</a></span>
-<span class="normal"><a href="#__codelineno-0-1053">1053</a></span>
-<span class="normal"><a href="#__codelineno-0-1054">1054</a></span>
-<span class="normal"><a href="#__codelineno-0-1055">1055</a></span>
-<span class="normal"><a href="#__codelineno-0-1056">1056</a></span>
-<span class="normal"><a href="#__codelineno-0-1057">1057</a></span>
-<span class="normal"><a href="#__codelineno-0-1058">1058</a></span>
-<span class="normal"><a href="#__codelineno-0-1059">1059</a></span>
-<span class="normal"><a href="#__codelineno-0-1060">1060</a></span>
-<span class="normal"><a href="#__codelineno-0-1061">1061</a></span>
-<span class="normal"><a href="#__codelineno-0-1062">1062</a></span>
-<span class="normal"><a href="#__codelineno-0-1063">1063</a></span>
-<span class="normal"><a href="#__codelineno-0-1064">1064</a></span>
-<span class="normal"><a href="#__codelineno-0-1065">1065</a></span>
-<span class="normal"><a href="#__codelineno-0-1066">1066</a></span>
-<span class="normal"><a href="#__codelineno-0-1067">1067</a></span>
-<span class="normal"><a href="#__codelineno-0-1068">1068</a></span>
-<span class="normal"><a href="#__codelineno-0-1069">1069</a></span>
-<span class="normal"><a href="#__codelineno-0-1070">1070</a></span>
-<span class="normal"><a href="#__codelineno-0-1071">1071</a></span>
-<span class="normal"><a href="#__codelineno-0-1072">1072</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-985" name="__codelineno-0-985"></a><span class="k">def</span><span class="w"> </span><span class="nf">skeletonize</span><span class="p">(</span><span class="n">image</span><span class="p">):</span>
-<a id="__codelineno-0-986" name="__codelineno-0-986"></a><span class="w">    </span><span class="sd">"""</span>
-<a id="__codelineno-0-987" name="__codelineno-0-987"></a><span class="sd">    Summary</span>
-<a id="__codelineno-0-988" name="__codelineno-0-988"></a><span class="sd">    -------</span>
-<a id="__codelineno-0-989" name="__codelineno-0-989"></a><span class="sd">    Skeletonize a 2-D or 3-D binary image using Lee thinning.</span>
-<a id="__codelineno-0-990" name="__codelineno-0-990"></a>
-<a id="__codelineno-0-991" name="__codelineno-0-991"></a><span class="sd">    Extended Description</span>
-<a id="__codelineno-0-992" name="__codelineno-0-992"></a><span class="sd">    --------------------</span>
-<a id="__codelineno-0-993" name="__codelineno-0-993"></a><span class="sd">    2-D images are promoted to a one-voxel-thick 3-D volume before</span>
-<a id="__codelineno-0-994" name="__codelineno-0-994"></a><span class="sd">    thinning. The input is padded with a one-voxel zero border, thinned,</span>
-<a id="__codelineno-0-995" name="__codelineno-0-995"></a><span class="sd">    and the padding is removed before the result is returned.</span>
-<a id="__codelineno-0-996" name="__codelineno-0-996"></a>
-<a id="__codelineno-0-997" name="__codelineno-0-997"></a><span class="sd">    Parameters</span>
-<a id="__codelineno-0-998" name="__codelineno-0-998"></a><span class="sd">    ----------</span>
-<a id="__codelineno-0-999" name="__codelineno-0-999"></a><span class="sd">    image : array_like</span>
-<a id="__codelineno-0-1000" name="__codelineno-0-1000"></a><span class="sd">        2-D or 3-D binary image. Nonzero values are foreground.</span>
-<a id="__codelineno-0-1001" name="__codelineno-0-1001"></a>
-<a id="__codelineno-0-1002" name="__codelineno-0-1002"></a><span class="sd">    Returns</span>
-<a id="__codelineno-0-1003" name="__codelineno-0-1003"></a><span class="sd">    -------</span>
-<a id="__codelineno-0-1004" name="__codelineno-0-1004"></a><span class="sd">    ndarray of bool</span>
-<a id="__codelineno-0-1005" name="__codelineno-0-1005"></a><span class="sd">        Lee skeleton with the same shape as `image`.</span>
-<a id="__codelineno-0-1006" name="__codelineno-0-1006"></a>
-<a id="__codelineno-0-1007" name="__codelineno-0-1007"></a><span class="sd">    Raises</span>
-<a id="__codelineno-0-1008" name="__codelineno-0-1008"></a><span class="sd">    ------</span>
-<a id="__codelineno-0-1009" name="__codelineno-0-1009"></a><span class="sd">    ValueError</span>
-<a id="__codelineno-0-1010" name="__codelineno-0-1010"></a><span class="sd">        If `image` has fewer than 2 dimensions or more than 3 dimensions.</span>
-<a id="__codelineno-0-1011" name="__codelineno-0-1011"></a>
-<a id="__codelineno-0-1012" name="__codelineno-0-1012"></a><span class="sd">    Notes</span>
-<a id="__codelineno-0-1013" name="__codelineno-0-1013"></a><span class="sd">    -----</span>
-<a id="__codelineno-0-1014" name="__codelineno-0-1014"></a><span class="sd">    This implementation targets scikit-image 0.26.0's Lee method. It uses</span>
-<a id="__codelineno-0-1015" name="__codelineno-0-1015"></a><span class="sd">    Numba-compiled loops for directional sweeps, endpoint tests, Euler</span>
-<a id="__codelineno-0-1016" name="__codelineno-0-1016"></a><span class="sd">    invariance tests, and N(v)-labeling simple-point tests.</span>
-<a id="__codelineno-0-1017" name="__codelineno-0-1017"></a>
-<a id="__codelineno-0-1018" name="__codelineno-0-1018"></a><span class="sd">    Examples</span>
-<a id="__codelineno-0-1019" name="__codelineno-0-1019"></a><span class="sd">    --------</span>
-<a id="__codelineno-0-1020" name="__codelineno-0-1020"></a><span class="sd">    &gt;&gt;&gt; image2d = [[0, 1, 1, 0], [0, 1, 1, 0], [0, 0, 0, 0]]</span>
-<a id="__codelineno-0-1021" name="__codelineno-0-1021"></a><span class="sd">    &gt;&gt;&gt; skeleton = skeletonize(image2d)</span>
-<a id="__codelineno-0-1022" name="__codelineno-0-1022"></a><span class="sd">    &gt;&gt;&gt; print(skeleton.shape)</span>
-<a id="__codelineno-0-1023" name="__codelineno-0-1023"></a><span class="sd">    # (3, 4)</span>
-<a id="__codelineno-0-1024" name="__codelineno-0-1024"></a>
-<a id="__codelineno-0-1025" name="__codelineno-0-1025"></a><span class="sd">    &gt;&gt;&gt; image3d = [</span>
-<a id="__codelineno-0-1026" name="__codelineno-0-1026"></a><span class="sd">    &gt;&gt;&gt;     [[0, 1, 0], [0, 1, 0], [0, 0, 0]],</span>
-<a id="__codelineno-0-1027" name="__codelineno-0-1027"></a><span class="sd">    &gt;&gt;&gt;     [[0, 1, 0], [0, 1, 0], [0, 0, 0]],</span>
-<a id="__codelineno-0-1028" name="__codelineno-0-1028"></a><span class="sd">    &gt;&gt;&gt;     [[0, 0, 0], [0, 0, 0], [0, 0, 0]]]</span>
-<a id="__codelineno-0-1029" name="__codelineno-0-1029"></a><span class="sd">    &gt;&gt;&gt; skeleton = skeletonize(image3d)</span>
-<a id="__codelineno-0-1030" name="__codelineno-0-1030"></a><span class="sd">    &gt;&gt;&gt; print(skeleton.shape)</span>
-<a id="__codelineno-0-1031" name="__codelineno-0-1031"></a><span class="sd">    # (3, 3, 3)</span>
-<a id="__codelineno-0-1032" name="__codelineno-0-1032"></a><span class="sd">    """</span>
-<a id="__codelineno-0-1033" name="__codelineno-0-1033"></a>    <span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
-<a id="__codelineno-0-1034" name="__codelineno-0-1034"></a>
-<a id="__codelineno-0-1035" name="__codelineno-0-1035"></a>    <span class="k">if</span> <span class="n">image</span><span class="o">.</span><span class="n">ndim</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">image</span><span class="o">.</span><span class="n">ndim</span> <span class="o">&gt;</span> <span class="mi">3</span><span class="p">:</span>
-<a id="__codelineno-0-1036" name="__codelineno-0-1036"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-<a id="__codelineno-0-1037" name="__codelineno-0-1037"></a>            <span class="s2">"skeletonize can only handle 2D or 3D images; "</span>
-<a id="__codelineno-0-1038" name="__codelineno-0-1038"></a>            <span class="sa">f</span><span class="s2">"got image.ndim = </span><span class="si">{</span><span class="n">image</span><span class="o">.</span><span class="n">ndim</span><span class="si">}</span><span class="s2"> instead."</span>
-<a id="__codelineno-0-1039" name="__codelineno-0-1039"></a>        <span class="p">)</span>
-<a id="__codelineno-0-1040" name="__codelineno-0-1040"></a>
-<a id="__codelineno-0-1041" name="__codelineno-0-1041"></a>    <span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span>
-<a id="__codelineno-0-1042" name="__codelineno-0-1042"></a>        <span class="n">image</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<a id="__codelineno-0-1043" name="__codelineno-0-1043"></a>    <span class="p">)</span>
-<a id="__codelineno-0-1044" name="__codelineno-0-1044"></a>
-<a id="__codelineno-0-1045" name="__codelineno-0-1045"></a>    <span class="n">was_2d</span> <span class="o">=</span> <span class="n">image</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">2</span>
-<a id="__codelineno-0-1046" name="__codelineno-0-1046"></a>
-<a id="__codelineno-0-1047" name="__codelineno-0-1047"></a>    <span class="k">if</span> <span class="n">was_2d</span><span class="p">:</span>
-<a id="__codelineno-0-1048" name="__codelineno-0-1048"></a>        <span class="n">image</span> <span class="o">=</span> <span class="n">image</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
-<a id="__codelineno-0-1049" name="__codelineno-0-1049"></a>
-<a id="__codelineno-0-1050" name="__codelineno-0-1050"></a>    <span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pad</span><span class="p">(</span>
-<a id="__codelineno-0-1051" name="__codelineno-0-1051"></a>        <span class="n">image</span><span class="p">,</span>
-<a id="__codelineno-0-1052" name="__codelineno-0-1052"></a>        <span class="n">pad_width</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-<a id="__codelineno-0-1053" name="__codelineno-0-1053"></a>        <span class="n">mode</span><span class="o">=</span><span class="s2">"constant"</span><span class="p">,</span>
-<a id="__codelineno-0-1054" name="__codelineno-0-1054"></a>    <span class="p">)</span>
-<a id="__codelineno-0-1055" name="__codelineno-0-1055"></a>
-<a id="__codelineno-0-1056" name="__codelineno-0-1056"></a>    <span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span>
-<a id="__codelineno-0-1057" name="__codelineno-0-1057"></a>        <span class="n">image</span><span class="p">,</span>
-<a id="__codelineno-0-1058" name="__codelineno-0-1058"></a>        <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">,</span>
-<a id="__codelineno-0-1059" name="__codelineno-0-1059"></a>    <span class="p">)</span>
-<a id="__codelineno-0-1060" name="__codelineno-0-1060"></a>
-<a id="__codelineno-0-1061" name="__codelineno-0-1061"></a>    <span class="n">result</span> <span class="o">=</span> <span class="n">_lee_compute_thin_image</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
-<a id="__codelineno-0-1062" name="__codelineno-0-1062"></a>
-<a id="__codelineno-0-1063" name="__codelineno-0-1063"></a>    <span class="n">result</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span>
-<a id="__codelineno-0-1064" name="__codelineno-0-1064"></a>        <span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span>
-<a id="__codelineno-0-1065" name="__codelineno-0-1065"></a>        <span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span>
-<a id="__codelineno-0-1066" name="__codelineno-0-1066"></a>        <span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span>
-<a id="__codelineno-0-1067" name="__codelineno-0-1067"></a>    <span class="p">]</span>
-<a id="__codelineno-0-1068" name="__codelineno-0-1068"></a>
-<a id="__codelineno-0-1069" name="__codelineno-0-1069"></a>    <span class="k">if</span> <span class="n">was_2d</span><span class="p">:</span>
-<a id="__codelineno-0-1070" name="__codelineno-0-1070"></a>        <span class="n">result</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-<a id="__codelineno-0-1071" name="__codelineno-0-1071"></a>
-<a id="__codelineno-0-1072" name="__codelineno-0-1072"></a>    <span class="k">return</span> <span class="n">result</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-985"> 985</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-986"> 986</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-987"> 987</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-988"> 988</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-989"> 989</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-990"> 990</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-991"> 991</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-992"> 992</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-993"> 993</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-994"> 994</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-995"> 995</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-996"> 996</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-997"> 997</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-998"> 998</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-999"> 999</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1000">1000</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1001">1001</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1002">1002</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1003">1003</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1004">1004</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1005">1005</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1006">1006</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1007">1007</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1008">1008</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1009">1009</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1010">1010</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1011">1011</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1012">1012</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1013">1013</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1014">1014</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1015">1015</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1016">1016</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1017">1017</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1018">1018</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1019">1019</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1020">1020</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1021">1021</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1022">1022</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1023">1023</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1024">1024</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1025">1025</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1026">1026</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1027">1027</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1028">1028</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1029">1029</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1030">1030</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1031">1031</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1032">1032</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1033">1033</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1034">1034</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1035">1035</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1036">1036</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1037">1037</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1038">1038</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1039">1039</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1040">1040</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1041">1041</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1042">1042</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1043">1043</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1044">1044</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1045">1045</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1046">1046</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1047">1047</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1048">1048</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1049">1049</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1050">1050</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1051">1051</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1052">1052</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1053">1053</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1054">1054</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1055">1055</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1056">1056</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1057">1057</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1058">1058</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1059">1059</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1060">1060</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1061">1061</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1062">1062</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1063">1063</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1064">1064</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1065">1065</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1066">1066</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1067">1067</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1068">1068</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1069">1069</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1070">1070</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1071">1071</a></span>
+<span class="normal"><a href="#cellects.image.skeletonize.skeletonize--source--__codelineno-0-1072">1072</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-985" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-985"></a><span class="k">def</span><span class="w"> </span><span class="nf">skeletonize</span><span class="p">(</span><span class="n">image</span><span class="p">):</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-986" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-986"></a><span class="w">    </span><span class="sd">"""</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-987" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-987"></a><span class="sd">    Summary</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-988" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-988"></a><span class="sd">    -------</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-989" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-989"></a><span class="sd">    Skeletonize a 2-D or 3-D binary image using Lee thinning.</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-990" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-990"></a>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-991" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-991"></a><span class="sd">    Extended Description</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-992" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-992"></a><span class="sd">    --------------------</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-993" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-993"></a><span class="sd">    2-D images are promoted to a one-voxel-thick 3-D volume before</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-994" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-994"></a><span class="sd">    thinning. The input is padded with a one-voxel zero border, thinned,</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-995" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-995"></a><span class="sd">    and the padding is removed before the result is returned.</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-996" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-996"></a>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-997" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-997"></a><span class="sd">    Parameters</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-998" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-998"></a><span class="sd">    ----------</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-999" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-999"></a><span class="sd">    image : array_like</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1000" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1000"></a><span class="sd">        2-D or 3-D binary image. Nonzero values are foreground.</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1001" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1001"></a>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1002" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1002"></a><span class="sd">    Returns</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1003" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1003"></a><span class="sd">    -------</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1004" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1004"></a><span class="sd">    ndarray of bool</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1005" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1005"></a><span class="sd">        Lee skeleton with the same shape as `image`.</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1006" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1006"></a>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1007" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1007"></a><span class="sd">    Raises</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1008" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1008"></a><span class="sd">    ------</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1009" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1009"></a><span class="sd">    ValueError</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1010" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1010"></a><span class="sd">        If `image` has fewer than 2 dimensions or more than 3 dimensions.</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1011" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1011"></a>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1012" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1012"></a><span class="sd">    Notes</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1013" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1013"></a><span class="sd">    -----</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1014" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1014"></a><span class="sd">    This implementation targets scikit-image 0.26.0's Lee method. It uses</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1015" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1015"></a><span class="sd">    Numba-compiled loops for directional sweeps, endpoint tests, Euler</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1016" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1016"></a><span class="sd">    invariance tests, and N(v)-labeling simple-point tests.</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1017" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1017"></a>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1018" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1018"></a><span class="sd">    Examples</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1019" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1019"></a><span class="sd">    --------</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1020" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1020"></a><span class="sd">    &gt;&gt;&gt; image2d = [[0, 1, 1, 0], [0, 1, 1, 0], [0, 0, 0, 0]]</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1021" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1021"></a><span class="sd">    &gt;&gt;&gt; skeleton = skeletonize(image2d)</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1022" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1022"></a><span class="sd">    &gt;&gt;&gt; print(skeleton.shape)</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1023" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1023"></a><span class="sd">    # (3, 4)</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1024" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1024"></a>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1025" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1025"></a><span class="sd">    &gt;&gt;&gt; image3d = [</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1026" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1026"></a><span class="sd">    &gt;&gt;&gt;     [[0, 1, 0], [0, 1, 0], [0, 0, 0]],</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1027" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1027"></a><span class="sd">    &gt;&gt;&gt;     [[0, 1, 0], [0, 1, 0], [0, 0, 0]],</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1028" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1028"></a><span class="sd">    &gt;&gt;&gt;     [[0, 0, 0], [0, 0, 0], [0, 0, 0]]]</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1029" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1029"></a><span class="sd">    &gt;&gt;&gt; skeleton = skeletonize(image3d)</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1030" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1030"></a><span class="sd">    &gt;&gt;&gt; print(skeleton.shape)</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1031" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1031"></a><span class="sd">    # (3, 3, 3)</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1032" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1032"></a><span class="sd">    """</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1033" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1033"></a>    <span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1034" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1034"></a>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1035" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1035"></a>    <span class="k">if</span> <span class="n">image</span><span class="o">.</span><span class="n">ndim</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">image</span><span class="o">.</span><span class="n">ndim</span> <span class="o">&gt;</span> <span class="mi">3</span><span class="p">:</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1036" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1036"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1037" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1037"></a>            <span class="s2">"skeletonize can only handle 2D or 3D images; "</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1038" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1038"></a>            <span class="sa">f</span><span class="s2">"got image.ndim = </span><span class="si">{</span><span class="n">image</span><span class="o">.</span><span class="n">ndim</span><span class="si">}</span><span class="s2"> instead."</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1039" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1039"></a>        <span class="p">)</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1040" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1040"></a>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1041" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1041"></a>    <span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1042" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1042"></a>        <span class="n">image</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1043" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1043"></a>    <span class="p">)</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1044" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1044"></a>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1045" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1045"></a>    <span class="n">was_2d</span> <span class="o">=</span> <span class="n">image</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">2</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1046" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1046"></a>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1047" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1047"></a>    <span class="k">if</span> <span class="n">was_2d</span><span class="p">:</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1048" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1048"></a>        <span class="n">image</span> <span class="o">=</span> <span class="n">image</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1049" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1049"></a>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1050" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1050"></a>    <span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pad</span><span class="p">(</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1051" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1051"></a>        <span class="n">image</span><span class="p">,</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1052" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1052"></a>        <span class="n">pad_width</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1053" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1053"></a>        <span class="n">mode</span><span class="o">=</span><span class="s2">"constant"</span><span class="p">,</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1054" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1054"></a>    <span class="p">)</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1055" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1055"></a>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1056" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1056"></a>    <span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1057" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1057"></a>        <span class="n">image</span><span class="p">,</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1058" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1058"></a>        <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">,</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1059" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1059"></a>    <span class="p">)</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1060" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1060"></a>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1061" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1061"></a>    <span class="n">result</span> <span class="o">=</span> <span class="n">_lee_compute_thin_image</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1062" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1062"></a>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1063" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1063"></a>    <span class="n">result</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1064" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1064"></a>        <span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1065" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1065"></a>        <span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1066" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1066"></a>        <span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1067" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1067"></a>    <span class="p">]</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1068" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1068"></a>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1069" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1069"></a>    <span class="k">if</span> <span class="n">was_2d</span><span class="p">:</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1070" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1070"></a>        <span class="n">result</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1071" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1071"></a>
+<a id="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1072" name="cellects.image.skeletonize.skeletonize--source--__codelineno-0-1072"></a>    <span class="k">return</span> <span class="n">result</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -3809,11 +3809,118 @@ invariance tests, and N(v)-labeling simple-point tests.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.instant", "navigation.tabs", "navigation.sections", "navigation.top", "toc.integrate", "search.suggest", "search.highlight", "content.tabs.link", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.instant", "navigation.tabs", "navigation.sections", "navigation.top", "toc.integrate", "search.suggest", "search.highlight", "content.tabs.link", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
-  </body>
+  <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
+/* Shared by full pages and Material's instant navigation. */
+(() => {
+  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
+  if (window.mkdocsJupyterMathJax) return;
+
+  let loading;
+  let queue = Promise.resolve();
+  let previous = [];
+
+  const ready = async () => {
+    if (!loading) {
+      loading = (async () => {
+        let math = window.MathJax;
+        if (!math?.typesetPromise) {
+          const url = new URL(config.url, document.baseURI).href;
+          const existing = Array.from(document.scripts).find(script =>
+            script.src && (script.src === url || script.id === 'MathJax-script' ||
+              (/mathjax/i.test(script.src) &&
+               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
+          if (existing) {
+            if (!math?.startup?.promise) {
+              await new Promise((resolve, reject) => {
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', reject, { once: true });
+              });
+            }
+          } else {
+            // Keep site macros, delimiters and startup hooks when supplied.
+            const options = math || {};
+            window.MathJax = {
+              ...options,
+              loader: {
+                ...options.loader,
+                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
+              },
+              startup: { typeset: false, ...options.startup },
+              tex: {
+                tags: 'ams',
+                useLabelIds: true,
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                ...options.tex
+              }
+            };
+            await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = config.url;
+              script.id = 'MathJax-script';
+              script.async = true;
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+        }
+        math = window.MathJax;
+        await math.startup.promise;
+        return math;
+      })();
+    }
+    const math = await loading;
+    // A site owner can extend the v3 queue again on each navigation.
+    await math.startup.promise;
+    return math;
+  };
+
+  const unrendered = node => {
+    if (node.matches('mjx-container')) return [];
+    if (!node.querySelector('mjx-container')) return [node];
+    // In v3, scanning generated assistive MathML again produces nested output.
+    return Array.from(node.children).flatMap(unrendered);
+  };
+
+  const refresh = () => {
+    // A separate chain also serializes v3, without changing v4's startup promise.
+    queue = queue.then(async () => {
+      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
+      if (!notebooks.length && !previous.length) return;
+      if (notebooks.length === previous.length &&
+          notebooks.every((node, index) => node === previous[index])) return;
+      const math = await ready();
+      if (previous.length) {
+        math.typesetClear(previous);
+        math.texReset();
+      }
+      previous = notebooks.filter(node => node.isConnected);
+      const pending = previous.flatMap(unrendered);
+      if (pending.length) await math.typesetPromise(pending);
+    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
+    return queue;
+  };
+
+  window.mkdocsJupyterMathJax = { refresh };
+  const start = () => {
+    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
+    else refresh();
+  };
+  // Theme bundles and user-provided MathJax scripts can follow notebook content.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else start();
+})();
+
+</script>
+</body>
 </html>
