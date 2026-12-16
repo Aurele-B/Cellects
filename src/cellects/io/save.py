@@ -12,6 +12,7 @@ import os
 import h5py
 import json
 import numpy as np
+import sys
 from numpy.typing import NDArray
 import cv2
 from pathlib import Path
@@ -63,7 +64,10 @@ def write_video(np_array: NDArray[np.uint8], vid_name: str, is_color: bool=True,
             vid_name += '.mp4'
             vid_ext = '.mp4'
         if vid_ext =='.mp4':
-            fourcc = cv2.VideoWriter_fourcc(*'avc1')
+            if sys.platform.startswith("darwin"):
+                fourcc = cv2.VideoWriter_fourcc(*'avc1')
+            else:
+                fourcc = cv2.VideoWriter_fourcc(*'mp4v')
         else:
             fourcc = cv2.VideoWriter_fourcc('F', 'F', 'V', '1')  # lossless
         size = np_array.shape[2], np_array.shape[1]
