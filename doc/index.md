@@ -30,6 +30,7 @@ The user guide is structured in two main parts:
     <li><span>Quick start</span></li>
     <li><span>What is Cellects?</span></li>
     <li><span>Installation</span></li>
+    <li><span>Segmentation and tracking</span></li>
   </ul>
 </a>
 

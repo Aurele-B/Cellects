@@ -83,6 +83,7 @@ nav:
     - Quick start: getting-started.md
     - What is Cellects?: what-is-cellects.md
     - Installation: installation.md
+    - Segmentation and tracking: segmentation-and-tracking.md
   - User guide:
     - Setting up a first analysis:
         - Overview: first-analysis/index.md
