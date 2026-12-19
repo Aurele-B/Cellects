@@ -1,6 +1,7 @@
 # Segmentation and tracking in Cellects
 
-Cellects uses a **classical image-processing pipeline** (not deep learning) for 2D fixed-camera timelapse experiments where organisms grow or move on an immobile surface.
+!!! abstract "Scope & Approach"
+    Cellects is a **classical image-processing pipeline** (not deep learning) for 2D fixed-camera timelapse experiments where organisms grow or move on an immobile surface.
 
 ## Algorithms at a glance
 
@@ -42,12 +43,17 @@ Cellects uses a **classical image-processing pipeline** (not deep learning) for 
 
 The pipeline works best when the specimen can be separated from the background by intensity, color, gradient, or a combination of these cues—with a stable or slowly changing background, sufficient signal-to-noise ratio, and a frame rate fast enough for the specimen movement.
 
-- **Good fit:** 2D fixed-camera timelapse or endpoint images with distinct contrast, single growing/moving specimens (e.g., *Physarum* or cells), or separable colonies.
-- **Higher risk / limits:** Rapidly changing illumination, heavy occlusion/merging in multi-blob colonies, multi-class (>2) needs outside frame-by-frame segmentation, or motion too fast for the sampling interval.
+!!! tip "Good fit"
+    2D fixed-camera timelapse or endpoint images with distinct contrast, single growing/moving specimens (e.g., *Physarum* or cells), or separable colonies.
+
+!!! warning "Higher risk / limits"
+    Rapidly changing illumination, heavy occlusion/merging in multi-blob colonies, multi-class (>2) needs outside frame-by-frame segmentation, or motion too fast for the sampling interval.
 
 !!! tip "Handling non-ideal backgrounds and drift"
     - **Inhomogeneous background:** Use background subtraction, masks, or rolling-window thresholding.
     - **Drift-corrected images:** Restrict analysis to the valid pixels.
+
+### Specimen modes and temporal assumptions
 
 === "One specimen per arena"
     Deliberately strong on continuity: unions the current shape with the previous shape, connects nearby fragments, fills holes, removes faded or retracted pixels, and can suppress unrealistic growth near the arena boundary.
@@ -80,11 +86,12 @@ The best practical test is to validate three stages using the software's visual 
 
 ## Technical description
 
-The implementation is built mainly around NumPy, OpenCV, NetworkX, SciPy, and pandas:
+!!! info "Architecture overview"
+    The implementation is built mainly around NumPy, OpenCV, NetworkX, SciPy, and pandas:
 
-- `OneImageAnalysis` processes single frames and evaluates candidate segmentation pipelines during automatic search.
-- `MotionAnalysis` processes videos.
-- `cellects_threads` and `program_organizer` bridge the GUI to all segmentation and tracking tools.
+    - `OneImageAnalysis` processes single frames and evaluates candidate segmentation pipelines during automatic search.
+    - `MotionAnalysis` processes videos.
+    - `cellects_threads` and `program_organizer` bridge the GUI to all segmentation and tracking tools.
 
 ### 1. One-image segmentation
 
