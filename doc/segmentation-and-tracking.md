@@ -7,11 +7,10 @@ This page gives a single reference point for the segmentation and tracking algor
 
 ## Will the algorithms work on my data?
 
-Cellects is a classical image-processing pipeline rather than a deep-learning model, intended for fixed-camera timelapse experiments in which organisms grow or move on an immobile surface. The algorithms are expected to work best when the specimen can be separated from the background by intensity, color, gradient, or a combination of these cues. A stable or slowly changing background, sufficient signal-to-noise ratio, and a frame rate that is fast enough for the specimen movement are all important.
+Cellects is a classical image-processing pipeline (color-space projections, thresholding/k-means, temporal change detection, morphological post-processing, and connected-component tracking) rather than a deep-learning model. It is intended for fixed-camera timelapse experiments in which organisms grow or move on an immobile surface. The algorithms are expected to work best when the specimen can be separated from the background by intensity, color, gradient, or a combination of these cues. A stable or slowly changing background, sufficient signal-to-noise ratio, and a frame rate that is fast enough for the specimen movement are all important.
 
-!!! tip "Handling non-ideal backgrounds and drift"
-    - **Inhomogeneous background:** Use background subtraction, masks, or rolling-window thresholding.
-    - **Drift-corrected images:** Restrict analysis to the valid pixels.
+- **Good fit:** 2D fixed-camera timelapse or endpoint images with distinct contrast, single growing/moving specimens (e.g., *Physarum* or cells), or separable colonies.
+- **Higher risk / limits:** Rapidly changing illumination, heavy occlusion/merging in multi-blob colonies, multi-class (>2) needs outside frame-by-frame segmentation, or motion too fast for the sampling interval.
 
 ### Specimen modes and temporal assumptions
 
