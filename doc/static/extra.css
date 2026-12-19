@@ -81,3 +81,27 @@ img.center {
 .home-card-list span{
   border-bottom:1px dashed var(--md-default-fg-color--lightest);
 }
+
+.md-typeset .grid.cards.algo-cards > ul > li > :not(:first-child) {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin-top: 0;
+  margin-bottom: 0;
+  transition: max-height 0.25s ease, opacity 0.2s ease, margin 0.2s ease;
+}
+
+.md-typeset .grid.cards.algo-cards > ul > li:hover > :not(:first-child),
+.md-typeset .grid.cards.algo-cards > ul > li:focus-within > :not(:first-child) {
+  max-height: 40rem;
+  opacity: 1;
+  margin-top: 0.5rem;
+}
+
+@media (hover: none) {
+  .md-typeset .grid.cards.algo-cards > ul > li > :not(:first-child) {
+    max-height: none;
+    opacity: 1;
+    overflow: visible;
+  }
+}
